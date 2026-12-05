@@ -1100,7 +1100,7 @@ a.blog-meta-chip:focus-visible {
   list-style: decimal;
 }
 
-.blog-prose a {
+.blog-prose a:not(:where(.not-prose, .not-prose *)) {
   color: var(--primary-strong);
   text-decoration: underline;
   text-underline-offset: 0.18em;

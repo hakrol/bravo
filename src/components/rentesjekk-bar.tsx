@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getRentesjekkTrackingUrl } from "@/lib/rentesjekk";
 import { observeRentesjekkAd } from "@/lib/rentesjekk-analytics";
-import { shouldShowRentesjekk } from "@/lib/rentesjekk-routes";
 import styles from "./rentesjekk-bar.module.css";
 
 const DISMISSED_KEY = "rentesjekk-bar-dismissed-v1";
@@ -12,7 +11,6 @@ const DISMISSED_KEY = "rentesjekk-bar-dismissed-v1";
 export function RentesjekkBar() {
   const pathname = usePathname();
   const preview = pathname === "/dev/rentesjekk";
-  const visible = shouldShowRentesjekk(pathname);
   const [dismissed, setDismissed] = useState(false);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const barRef = useRef<HTMLElement>(null);
@@ -20,7 +18,7 @@ export function RentesjekkBar() {
   useEffect(() => {
     const root = document.documentElement;
     const bar = barRef.current;
-    if (!visible || dismissed || !bar) return;
+    if (dismissed || !bar) return;
     let previousHeight = -1;
 
     function updateHeight() {
@@ -40,7 +38,7 @@ export function RentesjekkBar() {
       root.style.removeProperty("--site-ad-bar-height");
       window.dispatchEvent(new Event("site-ad-bar-resize"));
     };
-  }, [visible, dismissed]);
+  }, [dismissed]);
 
   useEffect(() => {
     if (preview) return;
@@ -55,13 +53,13 @@ export function RentesjekkBar() {
   }, [preview]);
 
   useEffect(() => {
-    if (!visible || dismissed || preview || !linkRef.current) return;
+    if (dismissed || preview || !linkRef.current) return;
     return observeRentesjekkAd(linkRef.current, {
       page_path: pathname,
       ad_placement: "site-top-bar",
       ad_format: "top-bar",
     });
-  }, [pathname, visible, dismissed, preview]);
+  }, [pathname, dismissed, preview]);
 
   function dismiss() {
     setDismissed(true);
@@ -73,7 +71,7 @@ export function RentesjekkBar() {
     }
   }
 
-  if (!visible || dismissed) return null;
+  if (dismissed) return null;
 
   return (
     <aside ref={barRef} className={styles.bar} aria-label="Annonse for Rentesjekk" data-ad-placement="site-top-bar">
@@ -89,8 +87,14 @@ export function RentesjekkBar() {
           className={styles.offer}
           data-ad-format="top-bar"
         >
-          <span className={styles.headline}>Sjekk om du kan få bedre rente hos opptil 15 banker.</span>
-          <span className={styles.cta}>Sjekk renten <span aria-hidden="true">↗</span></span>
+          <span className={styles.copy}>
+            <span className={styles.headline}>Ta en sjekk om du kan få bedre rente hos opptil 15 banker – gratis og uforpliktende!</span>
+            <span className={styles.cost}>
+              Eksempel: 100 000 kr over 5 år · Eff. rente 14,13 % · Kostnad 37 412 kr · Totalt 137 412 kr.
+              {" "}Formidles av Zen Finans AS.
+            </span>
+          </span>
+          <span className={styles.cta}>Sjekk renten <span aria-hidden="true">→</span></span>
           <span className="sr-only"> (åpnes i en ny fane)</span>
         </a>
         <button type="button" onClick={dismiss} className={styles.close} aria-label="Lukk annonsebaren">
@@ -98,10 +102,6 @@ export function RentesjekkBar() {
             <path d="m5 5 10 10M15 5 5 15" />
           </svg>
         </button>
-        <p className={styles.cost}>
-          Låneeksempel: Eff. rente 14,13 %. 100 000 kr over 5 år.
-          Kostnad 37 412 kr. Totalt 137 412 kr. Formidles av Zen Finans AS.
-        </p>
       </div>
     </aside>
   );

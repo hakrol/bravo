@@ -1,4 +1,5 @@
 import { RentesjekkAd } from "@/components/rentesjekk-ad";
+import { BookbeatSidebarAd } from "@/components/bookbeat-sidebar-ad";
 import { StickyLeftAdRail } from "@/components/sticky-left-ad-rail";
 import Link from "next/link";
 import { OccupationAgeTimeSeriesChart } from "@/components/occupation-age-time-series";
@@ -803,7 +804,7 @@ export async function OccupationDetailPage({ detail }: OccupationDetailPageProps
             </div>
 
             {hasEstimate ? (
-              <RentesjekkAd className="mx-auto mt-4 xl:sticky xl:top-[var(--occupation-sidebar-ad-top,152px)]" placement="occupation-sidebar" />
+              <BookbeatSidebarAd className="mx-auto mt-4 xl:sticky xl:top-[var(--occupation-sidebar-ad-top,152px)]" placement="occupation-sidebar" />
             ) : null}
           </aside>
         </div>
