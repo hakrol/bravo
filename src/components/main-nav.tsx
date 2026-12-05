@@ -9,7 +9,6 @@ const navItems = [
   { href: "/yrker", label: "Yrker" },
   { href: "/nyheter", label: "Nyheter" },
   { href: "/blogg", label: "Artikler" },
-  { href: "/om", label: "Om" },
 ] as const;
 
 const primaryTools = [

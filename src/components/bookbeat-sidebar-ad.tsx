@@ -1,10 +1,11 @@
-import Image from "next/image";
+"use client";
 
-export type BookbeatSidebarPlacement =
-  | "blog-sidebar"
-  | "blog-left-sidebar"
-  | "occupation-sidebar"
-  | "occupation-left-sidebar";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { observeBookbeatAd, type BookbeatSidebarPlacement } from "@/lib/bookbeat-analytics";
+
+export type { BookbeatSidebarPlacement } from "@/lib/bookbeat-analytics";
 
 type BookbeatSidebarAdProps = {
   placement: BookbeatSidebarPlacement;
@@ -12,6 +13,17 @@ type BookbeatSidebarAdProps = {
 };
 
 export function BookbeatSidebarAd({ placement, className = "" }: BookbeatSidebarAdProps) {
+  const pathname = usePathname();
+  const linkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (pathname.startsWith("/dev/") || !linkRef.current) return;
+    return observeBookbeatAd(linkRef.current, {
+      page_path: pathname,
+      ad_placement: placement,
+    });
+  }, [pathname, placement]);
+
   return (
     <aside
       aria-label="Annonse for BookBeat"
@@ -20,6 +32,7 @@ export function BookbeatSidebarAd({ placement, className = "" }: BookbeatSidebar
     >
       <p className="mb-2 text-center text-xs leading-4 text-slate-500">Annonse · BookBeat</p>
       <a
+        ref={linkRef}
         href="https://ion.bookbeat.com/t/t?a=1676153482&as=2113271977&t=2&tk=1"
         target="_blank"
         rel="sponsored noopener noreferrer"

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Ref } from "react";
 import { MainNav } from "@/components/main-nav";
 import { SiteBrand } from "@/components/site-brand";
+import styles from "./main-header.module.css";
 
 const MOBILE_QUERY = "(max-width: 63.999rem)";
 const TOP_OFFSET = 8;
@@ -105,6 +106,7 @@ export function MainHeader({ regionRef }: MainHeaderProps) {
       className={[
         "site-header sticky top-0 z-50 bg-[#f4f7f1] px-5 transition-transform duration-200 ease-out motion-reduce:transition-none sm:px-6 lg:translate-y-0 lg:px-8 print:hidden",
         isVisible ? "translate-y-0" : "-translate-y-full",
+        styles.header,
       ].join(" ")}
       ref={regionRef}
       onBlurCapture={(event) => {

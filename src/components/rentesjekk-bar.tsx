@@ -6,8 +6,6 @@ import { getRentesjekkTrackingUrl } from "@/lib/rentesjekk";
 import { observeRentesjekkAd } from "@/lib/rentesjekk-analytics";
 import styles from "./rentesjekk-bar.module.css";
 
-const DISMISSED_KEY = "rentesjekk-bar-dismissed-v1";
-
 export function RentesjekkBar() {
   const pathname = usePathname();
   const preview = pathname === "/dev/rentesjekk";
@@ -41,18 +39,6 @@ export function RentesjekkBar() {
   }, [dismissed]);
 
   useEffect(() => {
-    if (preview) return;
-    const timer = setTimeout(() => {
-      try {
-        setDismissed(sessionStorage.getItem(DISMISSED_KEY) === "1");
-      } catch {
-        // Baren kan fortsatt lukkes når nettleseren blokkerer lokal lagring.
-      }
-    }, 0);
-    return () => clearTimeout(timer);
-  }, [preview]);
-
-  useEffect(() => {
     if (dismissed || preview || !linkRef.current) return;
     return observeRentesjekkAd(linkRef.current, {
       page_path: pathname,
@@ -63,12 +49,6 @@ export function RentesjekkBar() {
 
   function dismiss() {
     setDismissed(true);
-    if (preview) return;
-    try {
-      sessionStorage.setItem(DISMISSED_KEY, "1");
-    } catch {
-      // React-tilstanden husker lukkingen så lenge appen er åpen.
-    }
   }
 
   if (dismissed) return null;

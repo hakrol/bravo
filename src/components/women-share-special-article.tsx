@@ -4,7 +4,6 @@ import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { QuarterlyWomenShareChart } from "@/components/quarterly-women-share-chart";
-import { WomenShareSpecialNav } from "@/components/women-share-special-nav";
 import type { WomenShareSpecialData, WomenShareSpecialRow } from "@/lib/women-share-special";
 
 type WomenShareSpecialArticleProps = {
@@ -30,7 +29,6 @@ const aquacultureImagePath = path.join(process.cwd(), "public", aquacultureImage
 export function WomenShareSpecialArticle({ data }: WomenShareSpecialArticleProps) {
   return (
     <main className="min-h-screen bg-[#f7f3eb] text-[#151614]">
-      <WomenShareSpecialNav title="I disse yrkene øker kvinneandelen raskest" />
       <Hero />
       <article>
         <IntroSection data={data} />

@@ -54,6 +54,10 @@ body {
 }
 
 @media (min-width: 64rem) {
+  :root {
+    --site-header-height: 76px;
+  }
+
   .occupation-section-nav {
     top: calc(var(--site-header-height) + var(--site-ad-bar-height));
   }

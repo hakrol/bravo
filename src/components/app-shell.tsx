@@ -64,11 +64,11 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <>
       <div ref={adBarRegionRef} className="sticky top-0 z-[60] print:hidden">
-        <RentesjekkBar key={pathname === "/dev/rentesjekk" ? "preview" : "site"} />
+        <RentesjekkBar key={pathname} />
       </div>
+      <MainHeader regionRef={headerRegionRef} />
       {isImmersiveSpecialPath(pathname) ? children : (
         <>
-          <MainHeader regionRef={headerRegionRef} />
           <main ref={mainRegionRef} className="flex-1">
             {children}
           </main>
