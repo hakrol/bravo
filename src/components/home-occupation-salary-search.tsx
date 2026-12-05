@@ -30,7 +30,6 @@ export function HomeOccupationSalarySearch({
   allOccupationsSalarySeries,
   beforeAboutAd,
   occupationCardStatsByCode,
-  periodLabel,
   rows,
 }: HomeOccupationSalarySearchProps) {
   const [query, setQuery] = useState("");
@@ -53,11 +52,7 @@ export function HomeOccupationSalarySearch({
 
   return (
     <>
-      <HomeHeroSearch
-        occupationCardStatsByCode={occupationCardStatsByCode}
-        periodLabel={periodLabel}
-        rows={rows}
-      />
+      <HomeHeroSearch />
 
       <section
         className="relative left-1/2 w-screen -translate-x-1/2 bg-[#fafafa] px-5 py-20 sm:px-6 sm:py-24 lg:px-8"

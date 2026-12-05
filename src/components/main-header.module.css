@@ -1,0 +1,32 @@
+.header {
+  background: #fbfbf8;
+}
+
+.header > div {
+  max-width: 1488px;
+}
+
+@media (min-width: 1024px) {
+  .header > div > div > div > div:last-child {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .header nav[aria-label="Hovedmeny"] {
+    flex: 1;
+    justify-content: center;
+    gap: clamp(4px, 1.5vw, 26px);
+    margin-left: clamp(24px, 5vw, 90px);
+  }
+
+  .header nav[aria-label="Hovedmeny"] > a:last-child {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header nav[aria-label="Hovedmeny"] {
+    gap: 0;
+    margin-left: 12px;
+  }
+}
