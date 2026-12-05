@@ -1,4 +1,4 @@
-import { RentesjekkAd } from "@/components/rentesjekk-ad";
+import { BookbeatSidebarAd } from "@/components/bookbeat-sidebar-ad";
 ﻿import Link from "next/link";
 import type { BlogPostPreview } from "@/lib/blog-shared";
 import type { NewsPostPreview } from "@/lib/nyheter";
@@ -96,7 +96,7 @@ export function BlogSidebar({ relatedPosts, salaryTips, latestNews, showAd = tru
         ]}
       />
       {showAd ? (
-        <RentesjekkAd className="blog-sidebar-ad" placement="blog-sidebar" />
+        <BookbeatSidebarAd className="blog-sidebar-ad" placement="blog-sidebar" />
       ) : null}
     </aside>
   );

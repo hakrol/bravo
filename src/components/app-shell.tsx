@@ -59,24 +59,24 @@ export function AppShell({ children }: AppShellProps) {
     return () => {
       observer.disconnect();
     };
-  }, []);
-
-  if (isImmersiveSpecialPath(pathname)) {
-    return <>{children}</>;
-  }
+  }, [pathname]);
 
   return (
     <>
       <div ref={adBarRegionRef} className="sticky top-0 z-[60] print:hidden">
         <RentesjekkBar key={pathname === "/dev/rentesjekk" ? "preview" : "site"} />
       </div>
-      <MainHeader regionRef={headerRegionRef} />
-      <main ref={mainRegionRef} className="flex-1">
-        {children}
-      </main>
-      <div ref={footerRegionRef} className="print:hidden">
-        <MainFooter />
-      </div>
+      {isImmersiveSpecialPath(pathname) ? children : (
+        <>
+          <MainHeader regionRef={headerRegionRef} />
+          <main ref={mainRegionRef} className="flex-1">
+            {children}
+          </main>
+          <div ref={footerRegionRef} className="print:hidden">
+            <MainFooter />
+          </div>
+        </>
+      )}
     </>
   );
 }

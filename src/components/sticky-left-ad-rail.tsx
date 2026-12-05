@@ -1,12 +1,11 @@
-import { RentesjekkAd } from "@/components/rentesjekk-ad";
-import type { RentesjekkPlacement } from "@/lib/rentesjekk";
+import { BookbeatSidebarAd, type BookbeatSidebarPlacement } from "@/components/bookbeat-sidebar-ad";
 
 export function StickyLeftAdRail({ placement = "blog-left-sidebar" }: {
-  placement?: Extract<RentesjekkPlacement, "blog-left-sidebar" | "occupation-left-sidebar">;
+  placement?: Extract<BookbeatSidebarPlacement, "blog-left-sidebar" | "occupation-left-sidebar">;
 } = {}) {
   return (
     <div className="sticky-left-ad-rail">
-      <RentesjekkAd placement={placement} />
+      <BookbeatSidebarAd placement={placement} />
     </div>
   );
 }
