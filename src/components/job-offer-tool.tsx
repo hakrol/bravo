@@ -260,7 +260,7 @@ export function JobOfferTool({ data }: JobOfferToolProps) {
   const currentStepIndex = orderedSteps.indexOf(step);
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div data-calculator-id="jobbtilbud" className="mx-auto w-full max-w-2xl">
       <section className="overflow-visible rounded-[22px] border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.11)]">
         <div className="border-b border-slate-200 bg-[linear-gradient(145deg,#ecfdf5_0%,#f8fafc_100%)] px-6 py-5 sm:px-8">
           <div className="flex items-center justify-between gap-4">
@@ -332,7 +332,7 @@ export function JobOfferTool({ data }: JobOfferToolProps) {
           ) : null}
 
           <div className="mt-8 grid gap-3 sm:grid-cols-[0.42fr_1fr]">
-            <button
+            <button data-calculator-action="back"
               className="order-2 rounded-[9px] border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 sm:order-1"
               onClick={goBack}
               type="button"
@@ -365,7 +365,7 @@ export function JobOfferTool({ data }: JobOfferToolProps) {
 
 function IntroCard({ onStart }: { onStart: () => void }) {
   return (
-    <section className="mx-auto w-full max-w-2xl overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.11)]">
+    <section data-calculator-id="jobbtilbud" className="mx-auto w-full max-w-2xl overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.11)]">
       <div className="relative overflow-hidden bg-[radial-gradient(circle_at_15%_15%,rgba(16,185,129,0.18),transparent_34%),linear-gradient(145deg,#ecfdf5_0%,#f8fafc_100%)] px-7 py-8 sm:px-10 sm:py-10">
         <div className="relative flex items-start justify-between gap-6">
           <div>
@@ -404,7 +404,7 @@ function IntroCard({ onStart }: { onStart: () => void }) {
           />
         </div>
 
-        <button
+        <button data-calculator-action="start"
           className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-[9px] bg-emerald-900 px-6 py-4 text-base font-semibold text-white shadow-[0_12px_28px_rgba(6,78,59,0.2)] transition hover:-translate-y-px hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           onClick={onStart}
           type="button"

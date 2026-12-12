@@ -119,7 +119,7 @@ export function SalaryCalculatorDashboard() {
       : undefined;
 
   return (
-    <section className="fade-up grid gap-6 sm:gap-7">
+    <section data-calculator-id="lonnskalkulator" className="fade-up grid gap-6 sm:gap-7">
       <div className="grid overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.07)] lg:grid-cols-[1.08fr_1fr]">
         <div className="p-5 sm:p-7 lg:p-8">
           <div className="mb-6 flex items-start gap-3">
@@ -175,7 +175,7 @@ export function SalaryCalculatorDashboard() {
                         }
                         value={employmentPercentInput}
                       />
-                      <button
+                      <button data-calculator-action="use-auto"
                         className="inline-flex h-11 items-center justify-center rounded-[7px] bg-slate-100 px-4 text-sm font-semibold text-slate-600 transition hover:bg-slate-200 hover:text-slate-950"
                         onClick={() => setEmploymentPercentInput("")}
                         type="button"

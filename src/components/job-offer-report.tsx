@@ -34,7 +34,7 @@ export function JobOfferReportView({
   }
 
   return (
-    <article className="job-offer-report overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.10)]">
+    <article data-calculator-id="jobbtilbud" className="job-offer-report overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.10)]">
       <header className="relative overflow-hidden border-b border-slate-200 bg-[radial-gradient(circle_at_15%_10%,rgba(16,185,129,0.14),transparent_34%),linear-gradient(145deg,#f8fafc_0%,#ffffff_58%,#f0fdf4_100%)] px-6 py-9 sm:px-10 sm:py-12">
         <div className="relative mx-auto max-w-4xl text-center">
           <div

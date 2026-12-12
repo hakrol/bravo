@@ -49,7 +49,7 @@ export function RealWageCalculator() {
   });
 
   return (
-    <fieldset className="not-prose my-7 min-w-0 rounded-2xl border border-[#cbded9] bg-white p-5 sm:p-6">
+    <fieldset data-calculator-id="forklarer-reallonn" className="not-prose my-7 min-w-0 rounded-2xl border border-[#cbded9] bg-white p-5 sm:p-6">
       <legend className="px-2 text-base font-semibold text-slate-950">Prøv med egne tall</legend>
       <p className="mb-5 text-sm leading-6 text-slate-600">Bruk månedslønn før skatt og prisvekst for samme periode.</p>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -81,7 +81,7 @@ export function OvertimePayCalculator() {
   const result = calculateOvertimePay(readNumber(hourlyRate), readNumber(hours), readNumber(supplement));
 
   return (
-    <fieldset className="not-prose my-7 min-w-0 rounded-2xl border border-[#cbded9] bg-white p-5 sm:p-6">
+    <fieldset data-calculator-id="forklarer-overtid" className="not-prose my-7 min-w-0 rounded-2xl border border-[#cbded9] bg-white p-5 sm:p-6">
       <legend className="px-2 text-base font-semibold text-slate-950">Regn ut overtidsbetalingen</legend>
       <p className="mb-5 text-sm leading-6 text-slate-600">Bruk timer som gir rett til overtidstillegg, og satsen som gjelder for deg.</p>
       <div className="grid gap-4 sm:grid-cols-3">

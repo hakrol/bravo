@@ -64,7 +64,7 @@ export function GrossSalaryCalculatorDashboard() {
   const primaryDaily = calculatingNet ? dailyNet : dailyGross;
 
   return (
-    <section className="fade-up grid gap-6 lg:gap-8">
+    <section data-calculator-id="bruttolonn-kalkulator" className="fade-up grid gap-6 lg:gap-8">
       <div className="relative overflow-hidden rounded-[5px] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,249,251,0.96))] px-6 py-7 shadow-[0_22px_70px_rgba(15,23,42,0.07)] sm:px-8 sm:py-8 lg:px-10">
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(217,139,43,0.28),transparent)]" />
         <div className="relative space-y-6">
@@ -85,7 +85,7 @@ export function GrossSalaryCalculatorDashboard() {
           </div>
 
           <div className="grid rounded-[5px] bg-slate-50 p-1 sm:grid-cols-2">
-            <button
+            <button data-calculator-action="gross-to-net"
               className={`rounded-[5px] px-4 py-3 text-sm font-semibold transition ${
                 calculationMode === "gross-to-net"
                   ? "bg-white text-[#d98b2b] shadow-[0_10px_28px_rgba(15,23,42,0.08)]"
@@ -96,7 +96,7 @@ export function GrossSalaryCalculatorDashboard() {
             >
               Brutto → Netto
             </button>
-            <button
+            <button data-calculator-action="net-to-gross"
               className={`rounded-[5px] px-4 py-3 text-sm font-semibold transition ${
                 calculationMode === "net-to-gross"
                   ? "bg-white text-[#d98b2b] shadow-[0_10px_28px_rgba(15,23,42,0.08)]"

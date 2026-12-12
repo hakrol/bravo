@@ -1,15 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { getRentesjekkTrackingUrl } from "@/lib/rentesjekk";
-import { observeRentesjekkAd } from "@/lib/rentesjekk-analytics";
+import { observeRentesjekkAd, trackRentesjekkAd } from "@/lib/rentesjekk-analytics";
 import styles from "./rentesjekk-bar.module.css";
+
+const DISMISSED_KEY = "lonnsinnsikt:rentesjekk-top-bar-dismissed";
+const DISMISSED_EVENT = "rentesjekk-top-bar-dismissed";
+let dismissedInMemory = false;
+
+function getDismissed() {
+  if (dismissedInMemory) return true;
+
+  try {
+    return window.sessionStorage.getItem(DISMISSED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function subscribeToDismissal(onChange: () => void) {
+  window.addEventListener(DISMISSED_EVENT, onChange);
+  return () => window.removeEventListener(DISMISSED_EVENT, onChange);
+}
+
+// Vent på nettleserens øktvalg, så en lukket annonse ikke blinker ved oppdatering.
+function getServerDismissed() {
+  return true;
+}
 
 export function RentesjekkBar() {
   const pathname = usePathname();
   const preview = pathname === "/dev/rentesjekk";
-  const [dismissed, setDismissed] = useState(false);
+  const dismissed = useSyncExternalStore(subscribeToDismissal, getDismissed, getServerDismissed);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const barRef = useRef<HTMLElement>(null);
 
@@ -48,7 +72,23 @@ export function RentesjekkBar() {
   }, [pathname, dismissed, preview]);
 
   function dismiss() {
-    setDismissed(true);
+    if (getDismissed()) return;
+
+    dismissedInMemory = true;
+    try {
+      window.sessionStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+      // Husk fortsatt lukkingen under navigasjon hvis nettleseren blokkerer lagring.
+    }
+    window.dispatchEvent(new Event(DISMISSED_EVENT));
+
+    if (!preview) {
+      trackRentesjekkAd("close", {
+        page_path: pathname,
+        ad_placement: "site-top-bar",
+        ad_format: "top-bar",
+      });
+    }
   }
 
   if (dismissed) return null;

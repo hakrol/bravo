@@ -55,7 +55,7 @@ export function LoanPaymentCalculatorDashboard() {
   );
 
   return (
-    <section className="fade-up grid gap-6 lg:gap-8">
+    <section data-calculator-id="rente-og-avdrag-kalkulator" className="fade-up grid gap-6 lg:gap-8">
       <div className="relative overflow-hidden rounded-[5px] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,249,251,0.96))] px-6 py-7 shadow-[0_22px_70px_rgba(15,23,42,0.07)] sm:px-8 sm:py-8 lg:px-10">
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(217,139,43,0.28),transparent)]" />
         <div className="relative space-y-6">

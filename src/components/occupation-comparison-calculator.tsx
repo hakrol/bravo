@@ -118,7 +118,7 @@ export function OccupationComparisonCalculator({ data }: OccupationComparisonCal
   }
 
   return (
-    <section className="fade-up grid gap-6 lg:gap-8">
+    <section data-calculator-id="sammenlign-lonn" className="fade-up grid gap-6 lg:gap-8">
       <div className="relative overflow-visible rounded-[5px] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,249,251,0.96))] px-6 py-7 shadow-[0_22px_70px_rgba(15,23,42,0.07)] sm:px-8 sm:py-8 lg:px-10">
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(20,83,45,0.22),transparent)]" />
         <div className="relative space-y-5">
