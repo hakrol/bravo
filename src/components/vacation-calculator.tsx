@@ -42,7 +42,7 @@ export function VacationCalculator({ referenceDate }: { referenceDate: string })
   }
 
   return (
-    <section className="grid gap-7">
+    <section data-calculator-id="feriekalkulator" className="grid gap-7">
       <header className="mx-auto grid max-w-3xl justify-items-center gap-4 text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--primary-strong)]">
           Verktøy
@@ -96,7 +96,7 @@ export function VacationCalculator({ referenceDate }: { referenceDate: string })
           </select>
         </label>
 
-        <button
+        <button data-calculator-action="calculate"
           className="inline-flex h-11 items-center justify-center rounded-[5px] bg-[var(--primary-strong)] px-5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(20,83,45,0.18)] transition hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-strong)]"
           type="submit"
         >

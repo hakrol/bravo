@@ -21,7 +21,7 @@ export function CleaningMinimumWageCalculator({ adultRate, under18Rate }: { adul
   }, [hourlyRate, safeWeeklyHours]);
 
   return (
-    <div className="rounded-[20px] border border-[#cbded9] bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.07)] sm:p-7">
+    <div data-calculator-id="minstelonn-renholder" className="rounded-[20px] border border-[#cbded9] bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.07)] sm:p-7">
       <div className="max-w-md">
         <ChoiceGroup<Category> label="Aldersgruppe" onChange={setCategory} options={[{ label: "Over 18 år", value: "adult" }, { label: "Under 18 år", value: "under18" }]} value={category} />
       </div>

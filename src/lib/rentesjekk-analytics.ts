@@ -10,12 +10,16 @@ type RentesjekkAdDetails = {
   ad_format: RentesjekkAdFormat;
 };
 
-export function observeRentesjekkAd(element: HTMLAnchorElement, details: RentesjekkAdDetails) {
-  return observeAd(element, (event) => {
-    sendGAEvent("event", `rentesjekk_ad_${event}`, {
-      ...details,
-      ad_variant: RENTESJEKK_VARIANT,
-      ad_campaign: getRentesjekkCampaign(Date.now()).id,
-    });
+export function trackRentesjekkAd(event: "view" | "click" | "close", details: RentesjekkAdDetails) {
+  if (!process.env.NEXT_PUBLIC_GA_ID) return;
+
+  sendGAEvent("event", `rentesjekk_ad_${event}`, {
+    ...details,
+    ad_variant: RENTESJEKK_VARIANT,
+    ad_campaign: getRentesjekkCampaign(Date.now()).id,
   });
+}
+
+export function observeRentesjekkAd(element: HTMLAnchorElement, details: RentesjekkAdDetails) {
+  return observeAd(element, (event) => trackRentesjekkAd(event, details));
 }

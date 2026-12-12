@@ -51,7 +51,7 @@ export function VernepleierSalaryCalculator({ ssbBenchmark }: {
   }
 
   return (
-    <section className="grid gap-5">
+    <section data-calculator-id="vernepleier-lonn-kalkulator" className="grid gap-5">
       <div className="grid overflow-hidden rounded-[14px] border border-slate-200 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.07)] lg:grid-cols-[1.08fr_1fr] lg:overflow-visible">
         <section aria-labelledby="vernepleier-options-title" className="p-5 sm:p-7 lg:row-span-2 lg:p-8">
           <h2 className="sr-only" id="vernepleier-options-title">Velg tariffområde, stilling og ansiennitet</h2>

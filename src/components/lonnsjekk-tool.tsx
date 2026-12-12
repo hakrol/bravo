@@ -386,7 +386,7 @@ export function LonnsjekkTool({ data }: LonnsjekkToolProps) {
   }
 
   return (
-    <div className="grid gap-8">
+    <div data-calculator-id="lonnsjekk" className="grid gap-8">
       <section className="fade-up relative isolate overflow-visible rounded-[18px] bg-[radial-gradient(circle_at_15%_72%,rgba(218,230,245,0.62),transparent_28%),linear-gradient(135deg,#fbfcfe_0%,#f4f7fb_100%)] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-8">
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,0.68fr)_minmax(34rem,1.08fr)] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-6">
           <div className="lg:col-start-1 lg:row-start-1">

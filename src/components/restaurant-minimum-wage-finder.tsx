@@ -10,7 +10,7 @@ export function RestaurantMinimumWageFinder({ rates }: { rates: Rates }) {
   const result = getResult(age, practice, rates);
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-[#cfded6] bg-[#f7faf8] shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
+    <div data-calculator-id="minstelonn-restaurant" className="overflow-hidden rounded-[14px] border border-[#cfded6] bg-[#f7faf8] shadow-[0_12px_32px_rgba(15,23,42,0.05)]">
       <div className="border-b border-[#dce7e1] bg-white px-5 py-5 sm:px-7">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">Veiledende satsvelger</p>
         <h3 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-slate-950">Finn den lovpålagte satsen din</h3>

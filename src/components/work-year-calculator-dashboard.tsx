@@ -48,7 +48,7 @@ export function WorkYearCalculatorDashboard() {
   }
 
   return (
-    <section className="fade-up grid gap-6 lg:gap-8">
+    <section data-calculator-id="arsverk-kalkulator" className="fade-up grid gap-6 lg:gap-8">
       <div className="relative overflow-visible rounded-[5px] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(247,249,251,0.96))] px-6 py-7 shadow-[0_22px_70px_rgba(15,23,42,0.07)] sm:px-8 sm:py-8 lg:px-10">
         <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(13,148,136,0.26),transparent)]" />
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:items-start lg:gap-12">
@@ -166,7 +166,7 @@ export function WorkYearCalculatorDashboard() {
               </FieldRow>
             ) : null}
 
-            <button
+            <button data-calculator-action="calculate"
               className="mt-1 inline-flex h-12 w-full items-center justify-center rounded-[5px] bg-[var(--primary-strong)] px-5 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(20,83,45,0.18)] transition hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary-strong)]"
               type="submit"
             >

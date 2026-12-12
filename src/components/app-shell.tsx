@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { MainFooter } from "@/components/main-footer";
 import { MainHeader } from "@/components/main-header";
 import { RentesjekkBar } from "@/components/rentesjekk-bar";
+import { CalculatorAnalytics } from "@/components/calculator-analytics";
 
 type AppShellProps = Readonly<{
   children: React.ReactNode;
@@ -63,8 +64,9 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <>
+      <CalculatorAnalytics />
       <div ref={adBarRegionRef} className="sticky top-0 z-[60] print:hidden">
-        <RentesjekkBar key={pathname} />
+        <RentesjekkBar />
       </div>
       <MainHeader regionRef={headerRegionRef} />
       {isImmersiveSpecialPath(pathname) ? children : (

@@ -10,7 +10,7 @@ export function AgricultureMinimumWageFinder({ rates }: { rates: Rates }) {
   let base = employment === "permanent" ? (age === "under18" ? rates.permanentUnder18 : rates.permanentAdult) : (age === "under18" ? rates.seasonalUnder18 : seniority === "upTo12" ? rates.seasonalUpTo12 : seniority === "over12" ? rates.seasonalOver12 : rates.permanentAdult);
   if (skilled && !excluded) base += rates.skilledSupplement;
   const weekend = rotation && !excluded ? base * 1.25 : null;
-  return <section className="rounded-[12px] border border-[#cfe1d7] bg-[#f4faf6] p-5 sm:p-7" aria-labelledby="satsveiviser-title">
+  return <section data-calculator-id="minstelonn-jordbruk" className="rounded-[12px] border border-[#cfe1d7] bg-[#f4faf6] p-5 sm:p-7" aria-labelledby="satsveiviser-title">
     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#15533d]">Interaktiv satsveiviser</p><h3 className="mt-2 text-2xl font-bold text-slate-950" id="satsveiviser-title">Finn satsen som passer situasjonen din</h3>
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
       <Field label="Alder"><select className={control} onChange={(event) => setAge(event.target.value)} value={age}><option value="under16">Under 16 år</option><option value="under18">16–17 år</option><option value="adult">18–70 år</option><option value="over70">Over 70 år</option></select></Field>

@@ -36,7 +36,7 @@ export function HolidayCalendar({ referenceDate }: { referenceDate: string }) {
   );
 
   return (
-    <section className="grid gap-7">
+    <section data-calculator-id="feriedager-norge" className="grid gap-7">
       <header className="mx-auto grid max-w-3xl justify-items-center gap-4 text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--primary-strong)]">
           Norsk årskalender

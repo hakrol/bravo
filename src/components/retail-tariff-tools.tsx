@@ -20,7 +20,7 @@ export function RetailRateFinder({ rateSet }: { rateSet: RetailRateSet }) {
   const result = estimateRetailStep({ age, relevantYears: years, averageWeeklyHours: hours, relevantEducationYears: education, shortStudentJob });
   const rate = rateSet.rates[result.key];
 
-  return <ToolCard>
+  return <ToolCard calculatorId="butikk-lonnstrinn">
     <div className="grid gap-4 sm:grid-cols-2">
       <NumberField label="Alder" value={age} min={13} max={80} onChange={setAge} />
       <NumberField label="Dokumenterte år fra butikk, kontor eller lager" value={years} min={0} max={30} onChange={setYears} />
@@ -48,7 +48,7 @@ export function RetailShiftCalculator({ rateSet }: { rateSet: RetailRateSet }) {
     catch { return null; }
   }, [day, end, key, rateSet, start]);
 
-  return <ToolCard>
+  return <ToolCard calculatorId="butikk-vakt">
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <SelectField label="Lønnstrinn" value={key} onChange={(value) => setKey(value as RetailRateKey)} options={retailRateKeys.map((value) => ({ value, label: retailRateLabels[value] }))} />
       <SelectField label="Dag" value={day} onChange={(value) => setDay(value as typeof day)} options={[{ value: "weekday", label: "Mandag–fredag" }, { value: "saturday", label: "Lørdag" }, { value: "sunday", label: "Søndag" }]} />
@@ -76,7 +76,7 @@ export function RetailTariffHistory({ rateSets }: { rateSets: RetailRateSet[] })
   const percent = amount / first[unit] * 100;
 
   return <>
-    <ToolCard>
+    <ToolCard calculatorId="butikk-tariffhistorikk">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap gap-3"><SelectField label="Vis lønnstrinn" value={key} onChange={(value) => setKey(value as RetailRateKey)} options={retailRateKeys.slice(2).map((value) => ({ value, label: retailRateLabels[value] }))} /><SelectField label="Vis enhet" value={unit} onChange={(value) => setUnit(value as typeof unit)} options={[{ value: "monthly", label: "Månedslønn" }, { value: "hourly", label: "Timelønn" }]} /></div>
         <div className="text-right"><p className="text-xs uppercase tracking-[.1em] text-slate-500">Økning siden april 2016</p><p className="mt-1 text-xl font-bold text-slate-950">+{unit === "monthly" ? wholeMoney(amount) : money(amount)} · +{number(percent)} %</p></div>
@@ -88,7 +88,7 @@ export function RetailTariffHistory({ rateSets }: { rateSets: RetailRateSet[] })
   </>;
 }
 
-function ToolCard({ children }: { children: ReactNode }) { return <div className="rounded-[11px] border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,.06)] sm:p-7">{children}</div>; }
+function ToolCard({ children, calculatorId }: { children: ReactNode; calculatorId: string }) { return <div data-calculator-id={calculatorId} className="rounded-[11px] border border-slate-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,.06)] sm:p-7">{children}</div>; }
 function NumberField({ label, value, min, max, step = 1, onChange }: { label: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }) { return <label className="grid gap-2 text-sm font-semibold text-slate-800">{label}<input className="h-11 rounded-[5px] border border-slate-300 px-3 font-normal" type="number" value={value} min={min} max={max} step={step} onChange={(event) => onChange(Number(event.target.value))}/></label>; }
 function SelectField({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string }[]; onChange: (value: string) => void }) { return <label className="grid min-w-44 gap-2 text-sm font-semibold text-slate-800">{label}<select className="h-11 rounded-[5px] border border-slate-300 bg-white px-3 font-normal" value={value} onChange={(event) => onChange(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>; }
 function TimeField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) { return <label className="grid gap-2 text-sm font-semibold text-slate-800">{label}<input className="h-11 rounded-[5px] border border-slate-300 px-3 font-normal" type="time" value={value} onChange={(event) => onChange(event.target.value)}/></label>; }
@@ -107,7 +107,7 @@ function formatNumber(value: number, fractionDigits: number) {
 export function RetailTariffHistoryTable({ rateSets }: { rateSets: RetailRateSet[] }) {
   const [key, setKey] = useState<RetailRateKey>("step1");
 
-  return <ToolCard>
+  return <ToolCard calculatorId="butikk-tariffhistorikk">
     <div className="flex flex-wrap items-end justify-between gap-4">
       <SelectField label="Vis lønnstrinn" value={key} onChange={(value) => setKey(value as RetailRateKey)} options={retailRateKeys.map((value) => ({ value, label: retailRateLabels[value] }))} />
       <p className="max-w-md text-xs leading-5 text-slate-500">Velg sats for å se alle faktiske virkningsperioder. Historisk timelønn merket «beregnet» er månedslønn ÷ 162,5.</p>
