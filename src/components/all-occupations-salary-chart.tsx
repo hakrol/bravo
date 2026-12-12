@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, useState } from "react";
+import { type KeyboardEvent, useId, useState } from "react";
 import {
   formatCompactChartYear,
   useOccupationChartMobileLayout,
@@ -25,6 +25,7 @@ export function AllOccupationsSalaryChart({
   purchasingPowerSeries,
   series,
 }: AllOccupationsSalaryChartProps) {
+  const chartId = useId();
   const [chartMode, setChartMode] = useState<ChartMode>("nominal");
   const [salaryPeriod, setSalaryPeriod] = useState<SalaryPeriod>("monthly");
   const useMobileChartLayout = useOccupationChartMobileLayout();
@@ -81,10 +82,10 @@ export function AllOccupationsSalaryChart({
   const yMax = Math.ceil(maxSalary / tickStep) * tickStep;
   const yRange = Math.max(yMax - yMin, 1);
   const chartWidth = useMobileChartLayout ? 390 : 1180;
-  const chartHeight = useMobileChartLayout ? 390 : 610;
+  const chartHeight = useMobileChartLayout ? 390 : 500;
   const chartPadding = {
     top: useMobileChartLayout ? 30 : 56,
-    right: useMobileChartLayout ? 86 : 190,
+    right: useMobileChartLayout ? 86 : 140,
     bottom: useMobileChartLayout ? 58 : 86,
     left: useMobileChartLayout ? (salaryPeriod === "annual" ? 68 : 58) : salaryPeriod === "annual" ? 96 : 76,
   };
@@ -126,21 +127,22 @@ export function AllOccupationsSalaryChart({
   const xAxisTicks = getYearTicks(chartPoints);
 
   return (
-    <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#eef6ef] px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+    <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#fafafa] px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-8 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-semibold leading-tight text-slate-950 sm:text-4xl">
+        <figure className="not-prose overflow-hidden rounded-[6px] border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.06)]" aria-labelledby={`${chartId}-title`} aria-describedby={`${chartId}-description`}>
+        <header className="px-5 pt-6 sm:px-7 sm:pt-7">
+          <div>
+            <h2 id={`${chartId}-title`} className="m-0 text-balance font-serif text-[1.35rem] font-semibold leading-[1.08] tracking-[-0.025em] text-slate-950 sm:text-[2.15rem]">
               Utvikling i median {getSalaryPeriodLabel(salaryPeriod).toLowerCase()} i Norge
             </h2>
-            <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--muted)]">
+            <p id={`${chartId}-description`} className="mb-0 mt-2 text-xs leading-relaxed text-slate-600 sm:text-base">
               {getChartDescription(salaryPeriod)}
             </p>
 
             <div className="mt-5 grid gap-3 sm:flex sm:flex-wrap">
               <div
                 aria-label="Velg lønnsperiode"
-                className="grid w-full grid-cols-3 overflow-hidden rounded-md bg-[rgba(20,83,45,0.07)] p-1 sm:inline-flex sm:w-fit"
+                className="grid w-full grid-cols-3 gap-1 rounded-full border border-slate-200 bg-white p-1 sm:inline-flex sm:w-fit"
                 role="group"
               >
                 <ChartOptionButton
@@ -162,7 +164,7 @@ export function AllOccupationsSalaryChart({
 
               <div
                 aria-label="Velg kroneverdi"
-                className="grid w-full grid-cols-2 overflow-hidden rounded-md bg-[rgba(20,83,45,0.07)] p-1 sm:inline-flex sm:w-fit"
+                className="grid w-full grid-cols-2 gap-1 rounded-full border border-slate-200 bg-white p-1 sm:inline-flex sm:w-fit"
                 role="group"
               >
                 <ChartOptionButton
@@ -178,20 +180,19 @@ export function AllOccupationsSalaryChart({
               </div>
             </div>
           </div>
-          <SalaryChartHeaderGraphic />
-        </div>
-        <div className="overflow-hidden sm:overflow-x-auto">
+        </header>
+        <div className="overflow-hidden px-1 sm:px-3">
           <svg
-            aria-label={`Stort linjediagram som viser median ${getSalaryPeriodLabel(salaryPeriod).toLowerCase()} for alle yrker over tid`}
-            className="block w-full sm:min-w-[860px]"
-            role="img"
+            aria-label={`Interaktivt linjediagram som viser median ${getSalaryPeriodLabel(salaryPeriod).toLowerCase()} for alle yrker over tid. Velg et kvartal for å se lønnsnivået.`}
+            className="block w-full touch-manipulation"
+            role="group"
             viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           >
-            <rect fill="#eef6ef" height={chartHeight} width={chartWidth} />
+            <rect fill="#ffffff" height={chartHeight} width={chartWidth} />
             {yAxisTicks.map((tick) => (
               <g key={tick.value}>
                 <line
-                  stroke="rgba(27,36,48,0.12)"
+                  stroke="#dbe3e8"
                   x1={chartPadding.left}
                   x2={chartWidth - chartPadding.right}
                   y1={tick.y}
@@ -217,16 +218,10 @@ export function AllOccupationsSalaryChart({
 
               return (
                 <g key={tick.year}>
-                  <line
-                    stroke="rgba(27,36,48,0.08)"
-                    x1={x}
-                    x2={x}
-                    y1={chartPadding.top}
-                    y2={chartPadding.top + innerHeight}
-                  />
+                  <line stroke="#94a3b8" x1={x} x2={x} y1={chartPadding.top + innerHeight} y2={chartPadding.top + innerHeight + 6} />
                   <text
                     fill="#64748b"
-                  fontSize={useMobileChartLayout ? "10" : "14"}
+                    fontSize={useMobileChartLayout ? "10" : "14"}
                     fontWeight="650"
                     textAnchor="middle"
                     x={x}
@@ -241,7 +236,7 @@ export function AllOccupationsSalaryChart({
             <polyline
               fill="none"
               points={polylinePoints}
-              stroke="var(--primary-strong)"
+              stroke="#0b376d"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeWidth={useMobileChartLayout ? "3" : "4"}
@@ -252,7 +247,7 @@ export function AllOccupationsSalaryChart({
                 <g
                   key={point.periodCode}
                   aria-label={`${formatPeriodLabel(point.periodLabel)}: ${formatSalary(point.chartValue, salaryPeriod)}`}
-                  className="cursor-pointer outline-none"
+                  className="cursor-pointer outline-none focus-visible:stroke-[#f59e0b] focus-visible:stroke-2"
                   onBlur={() => setHoveredPeriodCode(null)}
                   onClick={() => setSelectedPeriodCode(point.periodCode)}
                   onFocus={() => setHoveredPeriodCode(point.periodCode)}
@@ -266,7 +261,7 @@ export function AllOccupationsSalaryChart({
                   <circle
                     cx={point.x}
                     cy={point.y}
-                    fill="#eef6ef"
+                    fill="#0b376d"
                     r={
                       activePeriodCode === point.periodCode
                         ? useMobileChartLayout
@@ -276,7 +271,7 @@ export function AllOccupationsSalaryChart({
                           ? "3.5"
                           : "4.5"
                     }
-                    stroke="var(--primary-strong)"
+                    stroke="#ffffff"
                     strokeWidth={
                       activePeriodCode === point.periodCode
                         ? useMobileChartLayout
@@ -292,7 +287,7 @@ export function AllOccupationsSalaryChart({
             {activePoint ? (
               <g pointerEvents="none">
                 <line
-                  stroke="rgba(20,83,45,0.28)"
+                  stroke="#94a3b8"
                   strokeDasharray="4 5"
                   x1={activePoint.x}
                   x2={activePoint.x}
@@ -303,13 +298,13 @@ export function AllOccupationsSalaryChart({
                   fill="#ffffff"
                   height="64"
                   rx="6"
-                  stroke="rgba(20,83,45,0.16)"
+                  stroke="#dbe3e8"
                   width="186"
                   x={activeTooltipX}
                   y={activeTooltipY}
                 />
                 <text
-                  fill="var(--muted)"
+                  fill="#64748b"
                   fontSize="12"
                   fontWeight="700"
                   x={activeTooltipX + 12}
@@ -318,7 +313,7 @@ export function AllOccupationsSalaryChart({
                   {activePeriodLabel}
                 </text>
                 <text
-                  fill="var(--primary-strong)"
+                  fill="#0b376d"
                   fontSize="16"
                   fontWeight="800"
                   x={activeTooltipX + 12}
@@ -332,7 +327,7 @@ export function AllOccupationsSalaryChart({
             {latestPoint ? (
               <g>
                 <line
-                  stroke="rgba(20,83,45,0.25)"
+                  stroke="#94a3b8"
                   x1={chartWidth - chartPadding.right}
                   x2={chartWidth - chartPadding.right + (useMobileChartLayout ? 8 : 12)}
                   y1={
@@ -347,7 +342,7 @@ export function AllOccupationsSalaryChart({
                   }
                 />
                 <text
-                  fill="var(--primary-strong)"
+                  fill="#0b376d"
                   fontSize={useMobileChartLayout ? "12" : "16"}
                   fontWeight="800"
                   x={chartWidth - chartPadding.right + (useMobileChartLayout ? 12 : 18)}
@@ -364,73 +359,23 @@ export function AllOccupationsSalaryChart({
             ) : null}
           </svg>
         </div>
-        {chartMode === "adjusted" ? (
-          <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
+        <figcaption className="border-t border-slate-100 bg-slate-50/70 px-5 py-4 text-xs leading-relaxed text-slate-600 sm:px-7 sm:text-sm">
+          {chartMode === "adjusted" ? (
+          <p className="mt-2">
             Inflasjonsjustert lønn viser hva tidligere lønnsnivå tilsvarer i dagens
-            kroneverdi. Når linjen stiger, har lønnen økt mer enn prisveksten. Når
+            kroneverdi i siste tilgjengelige kvartal. Når linjen stiger, har lønnen økt mer enn prisveksten. Når
             linjen faller, har kjøpekraften blitt svakere selv om lønnen i kroner kan
             ha gått opp.
           </p>
-        ) : null}
+          ) : null}
+          <p className="mt-2 font-bold text-slate-700">
+            Kilde: Statistisk sentralbyrå, <a className="underline underline-offset-2 hover:text-[#0b376d]" href={`https://www.ssb.no/statbank/table/${purchasingPowerSeries.salaryTableId}`}>tabell {purchasingPowerSeries.salaryTableId}</a>
+            {chartMode === "adjusted" ? <> og <a className="underline underline-offset-2 hover:text-[#0b376d]" href={`https://www.ssb.no/statbank/table/${purchasingPowerSeries.inflationTableId}`}>konsumprisindeksen, tabell {purchasingPowerSeries.inflationTableId}</a></> : null}.
+          </p>
+        </figcaption>
+        </figure>
       </div>
     </section>
-  );
-}
-
-function SalaryChartHeaderGraphic() {
-  const bars = [26, 38, 31, 52, 46, 68, 61, 82];
-
-  return (
-    <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[320px] lg:block">
-      <svg fill="none" viewBox="0 0 320 170">
-        <ellipse cx="166" cy="87" fill="rgba(20,83,45,0.055)" rx="143" ry="76" />
-        <circle cx="276" cy="31" fill="rgba(20,83,45,0.1)" r="5" />
-        <circle cx="297" cy="52" fill="rgba(20,83,45,0.16)" r="3" />
-        <circle cx="31" cy="119" fill="rgba(20,83,45,0.12)" r="4" />
-
-        <g transform="translate(42 29)">
-          <rect fill="rgba(255,255,255,0.9)" height="116" rx="14" width="236" />
-          <rect height="115" rx="13.5" stroke="rgba(20,83,45,0.12)" width="235" x=".5" y=".5" />
-
-          <g transform="translate(20 66)">
-            {bars.map((height, index) => (
-              <rect
-                fill={index > 5 ? "#17643a" : index > 2 ? "#77a982" : "#b8d2bc"}
-                height={height * 0.48}
-                key={index}
-                rx="2"
-                width="12"
-                x={index * 19}
-                y={42 - height * 0.48}
-              />
-            ))}
-          </g>
-
-          <path
-            d="M20 76c18-5 27-19 45-17 19 2 24 11 42 4 18-8 23-23 43-22 18 1 23 10 40-2 9-6 15-14 24-19"
-            stroke="#164f30"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="3"
-          />
-          <circle cx="214" cy="20" fill="#fff" r="5" stroke="#164f30" strokeWidth="3" />
-        </g>
-
-        <g transform="translate(21 19)">
-          <circle cx="25" cy="25" fill="#17643a" r="25" />
-          <text
-            fill="#fff"
-            fontSize="17"
-            fontWeight="750"
-            textAnchor="middle"
-            x="25"
-            y="31"
-          >
-            kr
-          </text>
-        </g>
-      </svg>
-    </div>
   );
 }
 
@@ -459,10 +404,10 @@ function ChartOptionButton({
   return (
     <button
       aria-pressed={active}
-      className={`min-w-0 rounded px-2 py-3 text-xs font-semibold transition sm:px-4 sm:py-2 sm:text-sm ${
+      className={`min-h-10 min-w-0 rounded-full border border-transparent px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b376d] motion-reduce:transition-none sm:px-4 sm:text-sm ${
         active
-          ? "bg-[var(--primary-strong)] text-white shadow-sm"
-          : "text-[var(--primary-strong)] hover:bg-white"
+          ? "bg-[#0b376d] text-white"
+          : "bg-white text-[#0b376d] hover:bg-slate-50"
       }`}
       onClick={onClick}
       type="button"

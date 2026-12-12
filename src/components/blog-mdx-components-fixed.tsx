@@ -9,6 +9,20 @@ import {
 } from "@/components/blog-areal-planner-salary-chart";
 import { BlogSalaryGrowthExplorer } from "@/components/blog-salary-growth-explorer";
 import {
+  StoreWorkerGenderSalaryExplorer,
+  StoreWorkerOccupationSalaryComparisonExplorer,
+  StoreWorkerRealWageGrowthExplorer,
+  StoreWorkerSalaryGenderGapExplorer,
+  StoreWorkerWorkforceGrowthExplorer,
+} from "@/components/blog-store-worker-salary-charts";
+import {
+  HealthcareWorkerGenderSalaryExplorer,
+  HealthcareWorkerOccupationSalaryComparisonExplorer,
+  HealthcareWorkerRealWageGrowthExplorer,
+  HealthcareWorkerSalaryGenderGapExplorer,
+  HealthcareWorkerWorkforceGrowthExplorer,
+} from "@/components/blog-healthcare-worker-salary-charts";
+import {
   PoliceGenderSalaryExplorer,
   PoliceOccupationSalaryComparisonExplorer,
   PoliceRealWageGrowthExplorer,
@@ -375,6 +389,16 @@ export function buildBlogMdxComponentsFixed(tableOfContents: BlogTableOfContents
     BilpleieSalaryEditorialChart,
     ArealPlannerGenderSalaryCards,
     BlogSalaryGrowthExplorer,
+    StoreWorkerGenderSalaryExplorer,
+    StoreWorkerOccupationSalaryComparisonExplorer,
+    StoreWorkerRealWageGrowthExplorer,
+    StoreWorkerSalaryGenderGapExplorer,
+    StoreWorkerWorkforceGrowthExplorer,
+    HealthcareWorkerGenderSalaryExplorer,
+    HealthcareWorkerOccupationSalaryComparisonExplorer,
+    HealthcareWorkerRealWageGrowthExplorer,
+    HealthcareWorkerSalaryGenderGapExplorer,
+    HealthcareWorkerWorkforceGrowthExplorer,
     PoliceGenderSalaryExplorer,
     PoliceOccupationSalaryComparisonExplorer,
     PoliceRealWageGrowthExplorer,
