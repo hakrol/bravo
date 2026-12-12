@@ -1,0 +1,730 @@
+{
+  "id": "helsefagarbeider-lonn-2025",
+  "capturedAt": "2026-12-05",
+  "statisticsYear": 2025,
+  "occupationMapping": {
+    "styrk98Code": "5132121",
+    "styrk98Title": "HELSEFAGARBEIDER",
+    "styrk08Code": "5321",
+    "styrk08Title": "Helsefagarbeidere",
+    "occupationDescriptionUrl": "https://utdanning.no/yrker/beskrivelse/helsefagarbeider"
+  },
+  "sources": {
+    "salary": {
+      "table": "11418",
+      "url": "https://www.ssb.no/statbank/table/11418/",
+      "updated": "2026-08-28T06:00:00Z",
+      "localFiles": [
+        "src/lib/generated/occupation-median-timeseries.json",
+        "src/lib/generated/occupation-distribution-latest.json",
+        "src/lib/generated/occupation-contracted-distribution-latest.json"
+      ],
+      "filters": {
+        "MaaleMetode": "01",
+        "Yrke": "5321",
+        "Sektor": "ALLE",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "AvtaltVanlig": "0",
+        "ContentsCode": "Manedslonn",
+        "Tid": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "comparisonOccupationCodes": [
+        "5321",
+        "5329",
+        "3256",
+        "3258",
+        "2223",
+        "2224"
+      ],
+      "distributionMeasures": {
+        "01": "Median",
+        "02": "Gjennomsnitt",
+        "051": "Nedre kvartil",
+        "061": "Øvre kvartil"
+      },
+      "contractedSalaryContentsCode": "AvtaltManedslonn",
+      "unit": "kr per måned",
+      "concept": "Samlet brutto månedslønn inklusive avtalt lønn, uregelmessige tillegg og bonus; overtid inngår ikke. Avtalt månedslønn inkluderer faste personlige tillegg."
+    },
+    "inflation": {
+      "table": "14700",
+      "url": "https://www.ssb.no/statbank/table/14700/",
+      "updated": "2026-11-10T07:00:00Z",
+      "localFile": "src/lib/generated/inflation-quarter-series.json",
+      "filters": {
+        "VareTjenesteGrp": "00",
+        "ContentsCode": "KpiIndMnd",
+        "Tid": [
+          "2016M11",
+          "2017M11",
+          "2018M11",
+          "2019M11",
+          "2020M11",
+          "2021M11",
+          "2022M11",
+          "2023M11",
+          "2024M11",
+          "2025M11"
+        ]
+      },
+      "unit": "KPI, 2025=100",
+      "note": "Novemberindeks hvert år, ikke årsgjennomsnitt. Reallønnsendring = (lønn slutt / lønn start) / (KPI slutt / KPI start) − 1."
+    },
+    "workforce": {
+      "table": "11658",
+      "url": "https://www.ssb.no/statbank/table/11658/",
+      "updated": "2026-11-05T07:00:00Z",
+      "localFile": "src/lib/generated/occupation-workforce-timeseries.json",
+      "filters": {
+        "Yrke": [
+          "5321",
+          "5329",
+          "3256",
+          "3258",
+          "2223",
+          "2224"
+        ],
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "Alder": "999D",
+        "ContentsCode": "Lonsstakere",
+        "Tid": [
+          "2016K4",
+          "2017K4",
+          "2018K4",
+          "2019K4",
+          "2020K4",
+          "2021K4",
+          "2022K4",
+          "2023K4",
+          "2024K4",
+          "2025K4"
+        ]
+      },
+      "unit": "antall lønnstakere",
+      "note": "4. kvartal hvert år 2016–2025. Fullførte kalenderår som samsvarer med lønnsanalysen. Nyere kvartalstall finnes i kilden; de er ikke blandet inn i denne årsserien. Personer, ikke jobber eller årsverk."
+    }
+  },
+  "salary": {
+    "monthlyMedian": 51430,
+    "monthlyAverage": 50580,
+    "p25": 45860,
+    "p75": 55380,
+    "contractedMonthlyMedian": 44860,
+    "annualizedMonthlyMedian": 617160,
+    "annualizationNote": "Månedslønn × 12. Dette er en omregning av novembernivået, ikke observert utbetalt årslønn."
+  },
+  "genderSalary": {
+    "occupationLabel": "Helsefagarbeidere",
+    "period": "2025",
+    "source": "SSB tabell 11418",
+    "womenMonthlyMedian": 51490,
+    "menMonthlyMedian": 51140,
+    "monthlyHours": 153.83333333333334
+  },
+  "hourlyAssumptions": {
+    "weeklyHours": 35.5,
+    "weeksPerYear": 52,
+    "monthlyHours": 153.83333333333334,
+    "note": "Beregningsforutsetning i kjønnsdiagrammet, ikke universell tariffdivisor. Samlet månedslønn gir en timeekvivalent med tillegg. Artikkelen viser også 37,5 timers uke."
+  },
+  "salaryGrowth": {
+    "title": "Slik har lønnen til helsefagarbeidere utviklet seg",
+    "subtitle": "Median månedslønn fra 2016 til 2025",
+    "source": "SSB tabell 11418",
+    "note": "Median samlet brutto månedslønn, begge kjønn, alle sektorer, arbeidstid i alt. November er referansemåned. Overtid inngår ikke. KPI fra november hvert år, justert til prisnivået i november 2025. Perioden starter i 2016 for å bruke samme referansemåned og arbeidstidsberegning gjennom hele serien.",
+    "points": [
+      {
+        "year": 2016,
+        "value": 38250
+      },
+      {
+        "year": 2017,
+        "value": 39420
+      },
+      {
+        "year": 2018,
+        "value": 40150
+      },
+      {
+        "year": 2019,
+        "value": 41610
+      },
+      {
+        "year": 2020,
+        "value": 41770
+      },
+      {
+        "year": 2021,
+        "value": 43250
+      },
+      {
+        "year": 2022,
+        "value": 44630
+      },
+      {
+        "year": 2023,
+        "value": 47310
+      },
+      {
+        "year": 2024,
+        "value": 49870
+      },
+      {
+        "year": 2025,
+        "value": 51430
+      }
+    ],
+    "womenPoints": [
+      {
+        "year": 2016,
+        "value": 38300
+      },
+      {
+        "year": 2017,
+        "value": 39470
+      },
+      {
+        "year": 2018,
+        "value": 40220
+      },
+      {
+        "year": 2019,
+        "value": 41670
+      },
+      {
+        "year": 2020,
+        "value": 41840
+      },
+      {
+        "year": 2021,
+        "value": 43320
+      },
+      {
+        "year": 2022,
+        "value": 44700
+      },
+      {
+        "year": 2023,
+        "value": 47400
+      },
+      {
+        "year": 2024,
+        "value": 49990
+      },
+      {
+        "year": 2025,
+        "value": 51490
+      }
+    ],
+    "menPoints": [
+      {
+        "year": 2016,
+        "value": 37790
+      },
+      {
+        "year": 2017,
+        "value": 38830
+      },
+      {
+        "year": 2018,
+        "value": 39490
+      },
+      {
+        "year": 2019,
+        "value": 40960
+      },
+      {
+        "year": 2020,
+        "value": 41260
+      },
+      {
+        "year": 2021,
+        "value": 42750
+      },
+      {
+        "year": 2022,
+        "value": 44140
+      },
+      {
+        "year": 2023,
+        "value": 46710
+      },
+      {
+        "year": 2024,
+        "value": 49170
+      },
+      {
+        "year": 2025,
+        "value": 51140
+      }
+    ],
+    "inflation": {
+      "source": "SSB tabell 14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "referenceMonth": "november",
+      "updated": "2026-11-10T07:00:00Z",
+      "points": [
+        {
+          "year": 2016,
+          "value": 76.2
+        },
+        {
+          "year": 2017,
+          "value": 77
+        },
+        {
+          "year": 2018,
+          "value": 79.7
+        },
+        {
+          "year": 2019,
+          "value": 81
+        },
+        {
+          "year": 2020,
+          "value": 81.6
+        },
+        {
+          "year": 2021,
+          "value": 85.8
+        },
+        {
+          "year": 2022,
+          "value": 91.4
+        },
+        {
+          "year": 2023,
+          "value": 95.7
+        },
+        {
+          "year": 2024,
+          "value": 98
+        },
+        {
+          "year": 2025,
+          "value": 100.9
+        }
+      ]
+    }
+  },
+  "genderGap": {
+    "title": "Lønnsforskjell mellom kvinner og menn blant helsefagarbeidere",
+    "source": "SSB tabell 11418",
+    "points": [
+      {
+        "year": 2016,
+        "men": 37790,
+        "women": 38300
+      },
+      {
+        "year": 2017,
+        "men": 38830,
+        "women": 39470
+      },
+      {
+        "year": 2018,
+        "men": 39490,
+        "women": 40220
+      },
+      {
+        "year": 2019,
+        "men": 40960,
+        "women": 41670
+      },
+      {
+        "year": 2020,
+        "men": 41260,
+        "women": 41840
+      },
+      {
+        "year": 2021,
+        "men": 42750,
+        "women": 43320
+      },
+      {
+        "year": 2022,
+        "men": 44140,
+        "women": 44700
+      },
+      {
+        "year": 2023,
+        "men": 46710,
+        "women": 47400
+      },
+      {
+        "year": 2024,
+        "men": 49170,
+        "women": 49990
+      },
+      {
+        "year": 2025,
+        "men": 51140,
+        "women": 51490
+      }
+    ]
+  },
+  "realWage": {
+    "title": "Reallønnsutvikling for helsefagarbeidere",
+    "source": "SSB tabell 11418 og 14700. Median månedslønn og KPI i november hvert år.",
+    "baseline": {
+      "year": 2016,
+      "women": 38300,
+      "men": 37790,
+      "median": 38250,
+      "cpi": 76.2
+    },
+    "points": [
+      {
+        "year": 2017,
+        "women": 39470,
+        "men": 38830,
+        "median": 39420,
+        "cpi": 77
+      },
+      {
+        "year": 2018,
+        "women": 40220,
+        "men": 39490,
+        "median": 40150,
+        "cpi": 79.7
+      },
+      {
+        "year": 2019,
+        "women": 41670,
+        "men": 40960,
+        "median": 41610,
+        "cpi": 81
+      },
+      {
+        "year": 2020,
+        "women": 41840,
+        "men": 41260,
+        "median": 41770,
+        "cpi": 81.6
+      },
+      {
+        "year": 2021,
+        "women": 43320,
+        "men": 42750,
+        "median": 43250,
+        "cpi": 85.8
+      },
+      {
+        "year": 2022,
+        "women": 44700,
+        "men": 44140,
+        "median": 44630,
+        "cpi": 91.4
+      },
+      {
+        "year": 2023,
+        "women": 47400,
+        "men": 46710,
+        "median": 47310,
+        "cpi": 95.7
+      },
+      {
+        "year": 2024,
+        "women": 49990,
+        "men": 49170,
+        "median": 49870,
+        "cpi": 98
+      },
+      {
+        "year": 2025,
+        "women": 51490,
+        "men": 51140,
+        "median": 51430,
+        "cpi": 100.9
+      }
+    ]
+  },
+  "workforce": {
+    "occupationCode": "5321",
+    "occupationLabel": "Helsefagarbeidere",
+    "quarter": 4,
+    "updated": "2026-11-05T07:00:00Z",
+    "points": [
+      {
+        "year": 2016,
+        "men": 11396,
+        "women": 82087,
+        "reportedTotal": 93483
+      },
+      {
+        "year": 2017,
+        "men": 11957,
+        "women": 82232,
+        "reportedTotal": 94189
+      },
+      {
+        "year": 2018,
+        "men": 12547,
+        "women": 82393,
+        "reportedTotal": 94940
+      },
+      {
+        "year": 2019,
+        "men": 13444,
+        "women": 82394,
+        "reportedTotal": 95838
+      },
+      {
+        "year": 2020,
+        "men": 14093,
+        "women": 81868,
+        "reportedTotal": 95961
+      },
+      {
+        "year": 2021,
+        "men": 14942,
+        "women": 82019,
+        "reportedTotal": 96961
+      },
+      {
+        "year": 2022,
+        "men": 15930,
+        "women": 81324,
+        "reportedTotal": 97254
+      },
+      {
+        "year": 2023,
+        "men": 16681,
+        "women": 81018,
+        "reportedTotal": 97699
+      },
+      {
+        "year": 2024,
+        "men": 17109,
+        "women": 80598,
+        "reportedTotal": 97707
+      },
+      {
+        "year": 2025,
+        "men": 17074,
+        "women": 79065,
+        "reportedTotal": 96139
+      }
+    ]
+  },
+  "comparison": {
+    "year": 2025,
+    "points": [
+      {
+        "occupationCode": "5321",
+        "occupationName": "Helsefagarbeidere",
+        "href": "/yrke/helsefagarbeidere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 51430,
+        "nominalGrowth": 3.1281331461800788,
+        "employees": 96139,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "5329",
+        "occupationName": "Andre pleiemedarbeidere",
+        "href": "/yrke/andre-pleiemedarbeidere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 45070,
+        "nominalGrowth": 2.9465509365006914,
+        "employees": 71067,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "3256",
+        "occupationName": "Helsesekretærer",
+        "href": "/yrke/helsesekretaerer-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 45710,
+        "nominalGrowth": 2.9736427123225884,
+        "employees": 9284,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "3258",
+        "occupationName": "Ambulansepersonell",
+        "href": "/yrke/ambulansepersonell-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 59260,
+        "nominalGrowth": 2.4904877205119247,
+        "employees": 5638,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2223",
+        "occupationName": "Sykepleiere",
+        "href": "/yrke/sykepleiere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 57830,
+        "nominalGrowth": 2.991985752448789,
+        "employees": 61314,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2224",
+        "occupationName": "Vernepleiere",
+        "href": "/yrke/vernepleiere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 57190,
+        "nominalGrowth": 3.7554426705370014,
+        "employees": 22607,
+        "employeesPeriodLabel": "4. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      }
+    ],
+    "inflation": {
+      "year": 2025,
+      "annualGrowth": 2.95918367346939,
+      "source": "SSB tabell 14700. Endring november 2024–november 2025."
+    },
+    "salaryPopulation": "Median samlet månedslønn i 2025; samme lønnsbegrep og avgrensning for alle yrkene.",
+    "employmentPopulation": "Antall lønnstakere i 4. kvartal 2025; samme kvartal for alle yrkene.",
+    "source": "SSB tabell 11418, 11658 og 14700"
+  },
+  "tariff": {
+    "verifiedAt": "2026-12-05",
+    "note": "Dokumenterte avtalesatser for 2026, ikke observerte SSB-lønninger for 2025. Alle årsbeløp gjelder full stilling. Lokale avtaler og faktisk stillingsinnplassering må kontrolleres.",
+    "ks": {
+      "salaryEffectiveFrom": "2026-05-01",
+      "agreement": "Hovedtariffavtalen 2026–2028, kapittel 4 punkt 4.1",
+      "salarySourceUrl": "https://www.ks.no/contentassets/4ca51b69b2124e99bd09215e9805c4e5/meklersforslag.pdf#page=3",
+      "agreementSourceUrl": "https://www.ks.no/globalassets/fagomrader/lonn-og-tariff/tariff-2024/hovedtariffavtalen-2026-2028---interaktiv-til-nettsiden.pdf",
+      "group": "Fagarbeiderstillinger/tilsvarende fagarbeiderstillinger",
+      "annualGuarantees": [
+        {
+          "seniorityYears": 0,
+          "value": 475300
+        },
+        {
+          "seniorityYears": 6,
+          "value": 479500
+        },
+        {
+          "seniorityYears": 8,
+          "value": 490900
+        },
+        {
+          "seniorityYears": 10,
+          "value": 534700
+        },
+        {
+          "seniorityYears": 16,
+          "value": 551100
+        }
+      ],
+      "seniorityRules": {
+        "section": "Kapittel 1 § 12.1",
+        "earliestAge": 18,
+        "previousService": "Tidligere privat og offentlig tjeneste godskrives.",
+        "apprenticeship": "Verdiskapingsdelen medregnes for fagarbeider med avlagt fagprøve."
+      },
+      "supplementsEffectiveFrom": "2026-10-01",
+      "supplementsSourceUrl": "https://www.ks.no/contentassets/4ca51b69b2124e99bd09215e9805c4e5/meklersforslag.pdf#page=4",
+      "supplements": [
+        {
+          "label": "Kveld, turnus",
+          "hours": "17–21",
+          "percent": 20,
+          "minimumHourly": 60
+        },
+        {
+          "label": "Natt, turnus",
+          "hours": "21–06, ut nattevakten senest klokken 08",
+          "percent": 25,
+          "minimumHourly": 70
+        },
+        {
+          "label": "Lørdag og søndag",
+          "hours": "Lørdag klokken 00–søndag klokken 24",
+          "percent": 23,
+          "minimumHourly": 73
+        }
+      ],
+      "supplementNote": "Ordinært arbeid. Høyeste av prosentberegningen og minstebeløpet; ikke summen. Lokale satser kan være høyere.",
+      "apprenticeship": {
+        "model": "To års skole og to års læretid i virksomhet",
+        "halfYearPercent": [
+          30,
+          40,
+          50,
+          80
+        ],
+        "basis": "Garantilønn for fagarbeider uten tillegg. Andre læreløp og lokale fordelinger kan avvike."
+      }
+    },
+    "spekter": {
+      "salaryEffectiveFrom": "2026-05-01",
+      "area": "Spekter helse, område 10",
+      "group": "Stillingsgruppe 3",
+      "sourceUrl": "https://www.fagforbundet.no/lonn-og-avtaler/spekter/sykehus/",
+      "protocolUrl": "https://www.fagforbundet.no/globalassets/_lonn-og-avtaler/spekter/spekter-helse/protokoll-a2-omrade-10-2026-lo.pdf",
+      "annualMinimums": [
+        {
+          "seniorityYears": 0,
+          "value": 471000
+        },
+        {
+          "seniorityYears": 10,
+          "value": 550000
+        }
+      ],
+      "fagskoleAnnualSupplements": [
+        {
+          "points": 30,
+          "value": 12500
+        },
+        {
+          "points": 60,
+          "value": 25000
+        }
+      ],
+      "note": "Sentrale satser for LO-avtalen. Lokal B-del og vilkår for utdanningen må også kontrolleres."
+    }
+  },
+  "editorial": {
+    "visibleTitleSelection": "Tilfeldig trekk av mal 5 i yrkeslønn-skillen; siste endrede yrkesinnlegg hadde ikke en gjenkjennelig mal.",
+    "seoEvidence": {
+      "checkedAt": "2026-12-05",
+      "ownSearchConsoleDataAvailable": false,
+      "searchVolumeAvailable": false,
+      "queries": [
+        "helsefagarbeider lønn",
+        "helsefagarbeider lønn lærling fagskole autorisasjon forhandle tariff spørsmål",
+        "site.arbeidstilsynet.no feriepenger tillegg ubekvem overtid arbeidsvederlag"
+      ],
+      "resultUrls": [
+        "https://www.ung.no/oss/2mr3bc0hA1T3xYMGAgWy3s",
+        "https://www.oslo.kommune.no/skole-og-utdanning/opplaring-i-bedrift/larling/larekontrakt-lonn-og-arbeidsavtale/",
+        "https://www.fagforbundet.no/lonn-og-avtaler/spekter/sykehus/",
+        "https://www.nsf.no/lonn-og-tariff/ks",
+        "https://www.helsedirektoratet.no/rundskriv/helsepersonelloven-med-kommentarer/vilkar-for-autorisasjon-lisens-og-spesialistgodkjenning",
+        "https://www.arbeidstilsynet.no/arbeidstid-og-organisering/ferie/feriepenger/"
+      ],
+      "note": "FAQ-temaene er valgt fra undersøkte søkeresultater og brukerens søkeord. Ingen rangering eller søkevolum er målt."
+    }
+  }
+}

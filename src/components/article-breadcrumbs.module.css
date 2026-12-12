@@ -82,3 +82,39 @@
     gap: 7px;
   }
 }
+
+.breadcrumbs.minimal {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.minimal ol {
+  min-height: 24px;
+  gap: 6px;
+}
+
+.minimal li {
+  gap: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.minimal a {
+  min-height: 24px;
+  gap: 6px;
+}
+
+.minimal .home {
+  display: none;
+}
+
+.minimal .chevron {
+  width: 10px;
+  height: 10px;
+  color: #94a3b8;
+}

@@ -17,7 +17,10 @@ function Chevron() {
 
 export function ArticleBreadcrumbs({ section, href, title }: ArticleBreadcrumbsProps) {
   return (
-    <nav aria-label="Brødsmulesti" className={styles.breadcrumbs}>
+    <nav
+      aria-label="Brødsmulesti"
+      className={section === "Blogg" ? `${styles.breadcrumbs} ${styles.minimal}` : styles.breadcrumbs}
+    >
       <ol>
         <li>
           <Link href="/">
