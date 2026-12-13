@@ -12,10 +12,16 @@ import cleanerSnapshot from "@/content/blog/data/renholder-lonn-2025.json";
 import policeSnapshot from "@/content/blog/data/politi-interaktive-diagrammer-2025.json";
 import storeWorkerSnapshot from "@/content/blog/data/butikkmedarbeider-lonn-2025.json";
 import healthcareWorkerSnapshot from "@/content/blog/data/helsefagarbeider-lonn-2025.json";
+import airTrafficControllerSnapshot from "@/content/blog/data/flygeleder-lonn-2025.json";
+import postalWorkerSnapshot from "@/content/blog/data/postbud-lonn-2025.json";
+import geologistSnapshot from "@/content/blog/data/geolog-lonn-2025.json";
 import type { SalaryGrowthSnapshot } from "@/lib/salary-growth-snapshot";
 
 // Registrer faktiske bloggdata her. Testdata brukes bare av utviklingsvisningen.
 const snapshots = {
+  "geolog-lonnsutvikling-2025": geologistSnapshot.salaryGrowth,
+  "postbud-lonnsutvikling-2025": postalWorkerSnapshot.salaryGrowth,
+  "flygeleder-lonnsutvikling-2025": airTrafficControllerSnapshot.salaryGrowth,
   "butikkmedarbeider-lonnsutvikling-2025": storeWorkerSnapshot.salaryGrowth,
   "helsefagarbeider-lonnsutvikling-2025": healthcareWorkerSnapshot.salaryGrowth,
   "politi-lonnsutvikling-2025": policeSnapshot.salaryGrowth,

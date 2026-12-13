@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-13",
+  "occupation": {
+    "code": "2114",
+    "label": "Geologer og geofysikere",
+    "href": "/yrke/geologer-og-geofysikere-lonn",
+    "styrk98Code": "2114102",
+    "styrk98Label": "GEOLOG",
+    "mappingSource": "src/lib/ssb/426.csv",
+    "descriptionId": "y_geolog",
+    "descriptionSource": "https://utdanning.no/yrker/beskrivelse/geolog",
+    "descriptionLocalSource": "src/lib/utdanning/yrkesbeskrivelser.json",
+    "descriptionVerifiedAt": "2025-03-11",
+    "scopeNote": "SSB-gruppen omfatter geologer og geofysikere. Tallene dokumenterer ikke lønnen til geologer alene eller i en bestemt næring."
+  },
+  "mainSalary": {
+    "year": 2025,
+    "measure": "Median månedslønn",
+    "monthlyMedian": 93990,
+    "monthlyAverage": 105360,
+    "monthlyP25": 71880,
+    "monthlyP75": 126250,
+    "monthlyContractedMedian": 88000,
+    "annualMedianConversion": 1127880,
+    "annualConversionFactor": 12,
+    "monthlyHours": 162.5,
+    "hourlyMedianEstimate": 578.4,
+    "source": "SSB tabell 11418",
+    "sourceUrl": "https://www.ssb.no/statbank/table/11418/"
+  },
+  "salaryGrowth": {
+    "title": "Slik har lønnen til geologer og geofysikere utviklet seg",
+    "subtitle": "Median månedslønn fra 2016 til 2025",
+    "source": "SSB tabell 11418",
+    "note": "Median månedslønn for geologer og geofysikere, begge kjønn, alle sektorer og arbeidstider. Nominelle beløp; inflasjonsjustering bruker KPI i november for hvert år og 2025-prisnivå. Års- og timebeløp er omregninger, ikke observerte årsutbetalinger eller avtalte timesatser.",
+    "points": [
+      {
+        "year": 2016,
+        "value": 71030
+      },
+      {
+        "year": 2017,
+        "value": 70720
+      },
+      {
+        "year": 2018,
+        "value": 74190
+      },
+      {
+        "year": 2019,
+        "value": 77230
+      },
+      {
+        "year": 2020,
+        "value": 75330
+      },
+      {
+        "year": 2021,
+        "value": 78360
+      },
+      {
+        "year": 2022,
+        "value": 80420
+      },
+      {
+        "year": 2023,
+        "value": 87590
+      },
+      {
+        "year": 2024,
+        "value": 91580
+      },
+      {
+        "year": 2025,
+        "value": 93990
+      }
+    ],
+    "womenPoints": [
+      {
+        "year": 2016,
+        "value": 64480
+      },
+      {
+        "year": 2017,
+        "value": 63830
+      },
+      {
+        "year": 2018,
+        "value": 67690
+      },
+      {
+        "year": 2019,
+        "value": 68370
+      },
+      {
+        "year": 2020,
+        "value": 68300
+      },
+      {
+        "year": 2021,
+        "value": 69500
+      },
+      {
+        "year": 2022,
+        "value": 74250
+      },
+      {
+        "year": 2023,
+        "value": 80200
+      },
+      {
+        "year": 2024,
+        "value": 83610
+      },
+      {
+        "year": 2025,
+        "value": 86670
+      }
+    ],
+    "menPoints": [
+      {
+        "year": 2016,
+        "value": 75000
+      },
+      {
+        "year": 2017,
+        "value": 73800
+      },
+      {
+        "year": 2018,
+        "value": 77560
+      },
+      {
+        "year": 2019,
+        "value": 81070
+      },
+      {
+        "year": 2020,
+        "value": 80150
+      },
+      {
+        "year": 2021,
+        "value": 83060
+      },
+      {
+        "year": 2022,
+        "value": 83440
+      },
+      {
+        "year": 2023,
+        "value": 91550
+      },
+      {
+        "year": 2024,
+        "value": 95250
+      },
+      {
+        "year": 2025,
+        "value": 97920
+      }
+    ],
+    "inflation": {
+      "source": "SSB tabell 14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "referenceMonth": "November",
+      "updated": "2026-11-10T07:00:00Z",
+      "points": [
+        {
+          "year": 2016,
+          "value": 76.2
+        },
+        {
+          "year": 2017,
+          "value": 77
+        },
+        {
+          "year": 2018,
+          "value": 79.7
+        },
+        {
+          "year": 2019,
+          "value": 81
+        },
+        {
+          "year": 2020,
+          "value": 81.6
+        },
+        {
+          "year": 2021,
+          "value": 85.8
+        },
+        {
+          "year": 2022,
+          "value": 91.4
+        },
+        {
+          "year": 2023,
+          "value": 95.7
+        },
+        {
+          "year": 2024,
+          "value": 98
+        },
+        {
+          "year": 2025,
+          "value": 100.9
+        }
+      ]
+    }
+  },
+  "genderSalary": {
+    "occupationLabel": "Geologer og geofysikere",
+    "period": "2025",
+    "source": "SSB tabell 11418",
+    "womenMonthlyMedian": 86670,
+    "menMonthlyMedian": 97920,
+    "monthlyHours": 162.5
+  },
+  "genderGap": {
+    "title": "Lønnsforskjellen mellom kvinner og menn: Geologer og geofysikere",
+    "source": "SSB tabell 11418",
+    "points": [
+      {
+        "year": 2016,
+        "women": 64480,
+        "men": 75000
+      },
+      {
+        "year": 2017,
+        "women": 63830,
+        "men": 73800
+      },
+      {
+        "year": 2018,
+        "women": 67690,
+        "men": 77560
+      },
+      {
+        "year": 2019,
+        "women": 68370,
+        "men": 81070
+      },
+      {
+        "year": 2020,
+        "women": 68300,
+        "men": 80150
+      },
+      {
+        "year": 2021,
+        "women": 69500,
+        "men": 83060
+      },
+      {
+        "year": 2022,
+        "women": 74250,
+        "men": 83440
+      },
+      {
+        "year": 2023,
+        "women": 80200,
+        "men": 91550
+      },
+      {
+        "year": 2024,
+        "women": 83610,
+        "men": 95250
+      },
+      {
+        "year": 2025,
+        "women": 86670,
+        "men": 97920
+      }
+    ]
+  },
+  "realWage": {
+    "title": "Reallønnsutvikling: Geologer og geofysikere",
+    "source": "SSB tabell 11418 og 14700",
+    "baseline": {
+      "year": 2015,
+      "women": 63500,
+      "men": 76960,
+      "median": 73080,
+      "cpi": 73.6
+    },
+    "points": [
+      {
+        "year": 2016,
+        "women": 64480,
+        "men": 75000,
+        "median": 71030,
+        "cpi": 76.2
+      },
+      {
+        "year": 2017,
+        "women": 63830,
+        "men": 73800,
+        "median": 70720,
+        "cpi": 77
+      },
+      {
+        "year": 2018,
+        "women": 67690,
+        "men": 77560,
+        "median": 74190,
+        "cpi": 79.7
+      },
+      {
+        "year": 2019,
+        "women": 68370,
+        "men": 81070,
+        "median": 77230,
+        "cpi": 81
+      },
+      {
+        "year": 2020,
+        "women": 68300,
+        "men": 80150,
+        "median": 75330,
+        "cpi": 81.6
+      },
+      {
+        "year": 2021,
+        "women": 69500,
+        "men": 83060,
+        "median": 78360,
+        "cpi": 85.8
+      },
+      {
+        "year": 2022,
+        "women": 74250,
+        "men": 83440,
+        "median": 80420,
+        "cpi": 91.4
+      },
+      {
+        "year": 2023,
+        "women": 80200,
+        "men": 91550,
+        "median": 87590,
+        "cpi": 95.7
+      },
+      {
+        "year": 2024,
+        "women": 83610,
+        "men": 95250,
+        "median": 91580,
+        "cpi": 98
+      },
+      {
+        "year": 2025,
+        "women": 86670,
+        "men": 97920,
+        "median": 93990,
+        "cpi": 100.9
+      }
+    ]
+  },
+  "workforce": {
+    "occupationCode": "2114",
+    "occupationLabel": "Geologer og geofysikere",
+    "quarter": 3,
+    "updated": "2026-11-05T07:00:00Z",
+    "points": [
+      {
+        "year": 2016,
+        "men": 1792,
+        "women": 834,
+        "reportedTotal": 2626
+      },
+      {
+        "year": 2017,
+        "men": 1790,
+        "women": 813,
+        "reportedTotal": 2603
+      },
+      {
+        "year": 2018,
+        "men": 1747,
+        "women": 794,
+        "reportedTotal": 2541
+      },
+      {
+        "year": 2019,
+        "men": 1800,
+        "women": 892,
+        "reportedTotal": 2692
+      },
+      {
+        "year": 2020,
+        "men": 1674,
+        "women": 886,
+        "reportedTotal": 2560
+      },
+      {
+        "year": 2021,
+        "men": 1657,
+        "women": 881,
+        "reportedTotal": 2538
+      },
+      {
+        "year": 2022,
+        "men": 1737,
+        "women": 924,
+        "reportedTotal": 2661
+      },
+      {
+        "year": 2023,
+        "men": 1755,
+        "women": 936,
+        "reportedTotal": 2691
+      },
+      {
+        "year": 2024,
+        "men": 1820,
+        "women": 996,
+        "reportedTotal": 2816
+      },
+      {
+        "year": 2025,
+        "men": 1812,
+        "women": 1060,
+        "reportedTotal": 2872
+      },
+      {
+        "year": 2026,
+        "men": 1822,
+        "women": 1075,
+        "reportedTotal": 2897
+      }
+    ]
+  },
+  "comparison": {
+    "year": 2025,
+    "points": [
+      {
+        "occupationCode": "2114",
+        "occupationName": "Geologer og geofysikere",
+        "href": "/yrke/geologer-og-geofysikere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 93990,
+        "nominalGrowth": 2.6315789473684292,
+        "employees": 2872,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2113",
+        "occupationName": "Kjemikere",
+        "href": "/yrke/kjemikere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 78390,
+        "nominalGrowth": 6.2915254237288165,
+        "employees": 941,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2111",
+        "occupationName": "Fysikere og astronomer",
+        "href": "/yrke/fysikere-og-astronomer-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 75790,
+        "nominalGrowth": 6.566366704161974,
+        "employees": 520,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2131",
+        "occupationName": "Biologer, botanikere, zoologer mv.",
+        "href": "/yrke/biologer-botanikere-zoologer-mv-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 68640,
+        "nominalGrowth": 5.130954204319194,
+        "employees": 1779,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2146",
+        "occupationName": "Sivilingeniører (geofag, petroleumsteknologi, metallurgi mv.)",
+        "href": "/yrke/sivilingeniorer-geofag-petro-leumsteknologi-metallurgi-mv-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 98500,
+        "nominalGrowth": 3.2386542291164444,
+        "employees": 11607,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "2112",
+        "occupationName": "Meteorologer",
+        "href": "/yrke/meteorologer-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 66690,
+        "nominalGrowth": 8.544921875,
+        "employees": 306,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      }
+    ],
+    "inflation": {
+      "year": 2025,
+      "annualGrowth": 2.95918367346939,
+      "source": "SSB tabell 14700, november 2024 til november 2025"
+    },
+    "salaryPopulation": "Median månedslønn, begge kjønn, alle sektorer og arbeidstider.",
+    "employmentPopulation": "Lønnstakere (personer), begge kjønn og alle aldre, 3. kvartal 2025.",
+    "source": "SSB tabell 11418, 11658 og 14700"
+  },
+  "sectorSalary": {
+    "year": 2025,
+    "occupationCode": "2114",
+    "occupationLabel": "Geologer og geofysikere",
+    "measure": "Median månedslønn",
+    "unit": "NOK per måned",
+    "source": "SSB tabell 11418",
+    "sourceUrl": "https://www.ssb.no/statbank/table/11418/",
+    "updated": "2026-08-28T06:00:00Z",
+    "points": [
+      {
+        "sectorCode": "A+B+D+E",
+        "sectorLabel": "Privat sektor og offentlige eide foretak",
+        "monthlyMedian": 98020,
+        "medianStatus": null,
+        "monthlyAverage": 108600
+      },
+      {
+        "sectorCode": "6100",
+        "sectorLabel": "Statsforvaltningen",
+        "monthlyMedian": 70460,
+        "medianStatus": null,
+        "monthlyAverage": 72400
+      },
+      {
+        "sectorCode": "6500",
+        "sectorLabel": "Kommuneforvaltningen",
+        "monthlyMedian": null,
+        "medianStatus": ":",
+        "monthlyAverage": null
+      }
+    ],
+    "note": "Sektor viser eier- eller forvaltningssektor, ikke næring. Privat sektor og offentlig eide foretak er ikke det samme som olje- og gassvirksomhet. Kommuneforvaltningen har undertrykte tall; null beholdes."
+  },
+  "provenance": {
+    "salary": {
+      "tableId": "11418",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11418/",
+      "localSource": "src/lib/generated/occupation-median-timeseries.json",
+      "updated": "2026-08-28T06:00:00Z",
+      "filters": {
+        "MaaleMetode": "01",
+        "Yrke": "2114",
+        "Sektor": "ALLE",
+        "AvtaltVanlig": "0",
+        "ContentsCode": "Manedslonn",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "Tid": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "unit": "NOK per måned",
+      "measure": "Median",
+      "distributionLocalSource": "src/lib/generated/occupation-distribution-latest.json",
+      "contractedDistributionLocalSource": "src/lib/generated/occupation-contracted-distribution-latest.json",
+      "baselineYear": 2015
+    },
+    "inflation": {
+      "tableId": "14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "localSource": "src/lib/generated/inflation-quarter-series.json",
+      "updated": "2026-11-10T07:00:00Z",
+      "filters": {
+        "VareTjenesteGrp": "00",
+        "ContentsCode": "KpiIndMnd",
+        "Tid": [
+          "2015M11",
+          "2016M11",
+          "2017M11",
+          "2018M11",
+          "2019M11",
+          "2020M11",
+          "2021M11",
+          "2022M11",
+          "2023M11",
+          "2024M11",
+          "2025M11"
+        ]
+      },
+      "unit": "Indeks, 2025=100",
+      "referenceMonth": 11
+    },
+    "workforce": {
+      "tableId": "11658",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11658/",
+      "localSource": "src/lib/generated/occupation-workforce-timeseries.json",
+      "updated": "2026-11-05T07:00:00Z",
+      "filters": {
+        "Yrke": "2114",
+        "Alder": "999D",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "ContentsCode": "Lonsstakere",
+        "Tid": [
+          "2016K3",
+          "2017K3",
+          "2018K3",
+          "2019K3",
+          "2020K3",
+          "2021K3",
+          "2022K3",
+          "2023K3",
+          "2024K3",
+          "2025K3",
+          "2026K3"
+        ]
+      },
+      "unit": "personer",
+      "suppressed": []
+    },
+    "comparison": {
+      "occupationCodes": [
+        "2114",
+        "2113",
+        "2111",
+        "2131",
+        "2146",
+        "2112"
+      ],
+      "salaryYears": [
+        "2024",
+        "2025"
+      ],
+      "employeePeriod": "2025K3",
+      "note": "Samme filtre som yrkets lønns- og lønnstakerserier, med de angitte yrkeskodene.",
+      "displayLabelCorrections": [
+        {
+          "occupationCode": "2146",
+          "sourceLabel": "Sivilingeniører (geofag, petro-leumsteknologi, metallurgi mv.)",
+          "displayLabel": "Sivilingeniører (geofag, petroleumsteknologi, metallurgi mv.)",
+          "note": "Fjernet orddelingsbindestreken i petroleumsteknologi; yrkesgruppens avgrensning er uendret."
+        }
+      ]
+    },
+    "sectorSalary": {
+      "tableId": "11418",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11418/",
+      "localSource": "src/lib/generated/occupation-sector-salary-latest.json",
+      "updated": "2026-08-28T06:00:00Z",
+      "filters": {
+        "Yrke": "2114",
+        "Sektor": [
+          "A+B+D+E",
+          "6100",
+          "6500"
+        ],
+        "MaaleMetode": [
+          "01",
+          "02"
+        ],
+        "Kjonn": "0",
+        "AvtaltVanlig": "0",
+        "ContentsCode": "Manedslonn",
+        "Tid": "2025"
+      },
+      "unit": "NOK per måned",
+      "suppressed": [
+        {
+          "sectorCode": "6500",
+          "methods": [
+            "01",
+            "02"
+          ],
+          "periodCode": "2025",
+          "status": ":"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-12",
+  "occupation": {
+    "code": "4412",
+    "label": "Postbud og postsorterere",
+    "href": "/yrke/postbud-og-postsorterere-lonn",
+    "styrk98Code": "4142110",
+    "styrk98Label": "POSTBUD",
+    "mappingSource": "src/lib/ssb/426.csv",
+    "descriptionId": "y_postbud",
+    "descriptionSource": "https://utdanning.no/yrker/beskrivelse/postbud",
+    "descriptionLocalSource": "src/lib/utdanning/yrkesbeskrivelser.json",
+    "descriptionVerifiedAt": "2026-02-19",
+    "scopeNote": "SSB-gruppen omfatter både postbud og postsorterere. Tallene dokumenterer ikke lønnen til postbud alene."
+  },
+  "mainSalary": {
+    "year": 2025,
+    "measure": "Median månedslønn",
+    "monthlyMedian": 45060,
+    "monthlyAverage": 44720,
+    "monthlyP25": 43330,
+    "monthlyP75": 45420,
+    "monthlyContractedMedian": 45060,
+    "annualMedianConversion": 540720,
+    "annualConversionFactor": 12,
+    "monthlyHours": 162.5,
+    "hourlyMedianEstimate": 277.2923076923077,
+    "source": "SSB tabell 11418",
+    "sourceUrl": "https://www.ssb.no/statbank/table/11418/"
+  },
+  "salaryGrowth": {
+    "title": "Slik har lønnen til postbud og postsorterere utviklet seg",
+    "subtitle": "Median månedslønn fra 2016 til 2025",
+    "source": "SSB tabell 11418",
+    "note": "Median månedslønn for postbud og postsorterere, begge kjønn, alle sektorer og arbeidstider. Nominelle beløp; inflasjonsjustering bruker KPI i november for hvert år og 2025-prisnivå. Års- og timebeløp er omregninger, ikke observerte årsutbetalinger eller avtalte timesatser.",
+    "points": [
+      {
+        "year": 2016,
+        "value": 33560
+      },
+      {
+        "year": 2017,
+        "value": 34160
+      },
+      {
+        "year": 2018,
+        "value": 35080
+      },
+      {
+        "year": 2019,
+        "value": 36130
+      },
+      {
+        "year": 2020,
+        "value": 36650
+      },
+      {
+        "year": 2021,
+        "value": 37950
+      },
+      {
+        "year": 2022,
+        "value": 39600
+      },
+      {
+        "year": 2023,
+        "value": 41380
+      },
+      {
+        "year": 2024,
+        "value": 43490
+      },
+      {
+        "year": 2025,
+        "value": 45060
+      }
+    ],
+    "womenPoints": [
+      {
+        "year": 2016,
+        "value": 33710
+      },
+      {
+        "year": 2017,
+        "value": 34280
+      },
+      {
+        "year": 2018,
+        "value": 35150
+      },
+      {
+        "year": 2019,
+        "value": 36160
+      },
+      {
+        "year": 2020,
+        "value": 36750
+      },
+      {
+        "year": 2021,
+        "value": 38020
+      },
+      {
+        "year": 2022,
+        "value": 39680
+      },
+      {
+        "year": 2023,
+        "value": 41420
+      },
+      {
+        "year": 2024,
+        "value": 43510
+      },
+      {
+        "year": 2025,
+        "value": 45070
+      }
+    ],
+    "menPoints": [
+      {
+        "year": 2016,
+        "value": 33470
+      },
+      {
+        "year": 2017,
+        "value": 34090
+      },
+      {
+        "year": 2018,
+        "value": 35020
+      },
+      {
+        "year": 2019,
+        "value": 36090
+      },
+      {
+        "year": 2020,
+        "value": 36600
+      },
+      {
+        "year": 2021,
+        "value": 37900
+      },
+      {
+        "year": 2022,
+        "value": 39550
+      },
+      {
+        "year": 2023,
+        "value": 41360
+      },
+      {
+        "year": 2024,
+        "value": 43480
+      },
+      {
+        "year": 2025,
+        "value": 45060
+      }
+    ],
+    "inflation": {
+      "source": "SSB tabell 14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "referenceMonth": "November",
+      "updated": "2026-11-10T07:00:00Z",
+      "points": [
+        {
+          "year": 2016,
+          "value": 76.2
+        },
+        {
+          "year": 2017,
+          "value": 77
+        },
+        {
+          "year": 2018,
+          "value": 79.7
+        },
+        {
+          "year": 2019,
+          "value": 81
+        },
+        {
+          "year": 2020,
+          "value": 81.6
+        },
+        {
+          "year": 2021,
+          "value": 85.8
+        },
+        {
+          "year": 2022,
+          "value": 91.4
+        },
+        {
+          "year": 2023,
+          "value": 95.7
+        },
+        {
+          "year": 2024,
+          "value": 98
+        },
+        {
+          "year": 2025,
+          "value": 100.9
+        }
+      ]
+    }
+  },
+  "genderSalary": {
+    "occupationLabel": "Postbud og postsorterere",
+    "period": "2025",
+    "source": "SSB tabell 11418",
+    "womenMonthlyMedian": 45070,
+    "menMonthlyMedian": 45060,
+    "monthlyHours": 162.5
+  },
+  "genderGap": {
+    "title": "Lønnsforskjellen mellom kvinner og menn: Postbud og postsorterere",
+    "source": "SSB tabell 11418",
+    "points": [
+      {
+        "year": 2016,
+        "women": 33710,
+        "men": 33470
+      },
+      {
+        "year": 2017,
+        "women": 34280,
+        "men": 34090
+      },
+      {
+        "year": 2018,
+        "women": 35150,
+        "men": 35020
+      },
+      {
+        "year": 2019,
+        "women": 36160,
+        "men": 36090
+      },
+      {
+        "year": 2020,
+        "women": 36750,
+        "men": 36600
+      },
+      {
+        "year": 2021,
+        "women": 38020,
+        "men": 37900
+      },
+      {
+        "year": 2022,
+        "women": 39680,
+        "men": 39550
+      },
+      {
+        "year": 2023,
+        "women": 41420,
+        "men": 41360
+      },
+      {
+        "year": 2024,
+        "women": 43510,
+        "men": 43480
+      },
+      {
+        "year": 2025,
+        "women": 45070,
+        "men": 45060
+      }
+    ]
+  },
+  "realWage": {
+    "title": "Reallønnsutvikling: Postbud og postsorterere",
+    "source": "SSB tabell 11418 og 14700",
+    "baseline": {
+      "year": 2015,
+      "women": 33130,
+      "men": 32890,
+      "median": 32980,
+      "cpi": 73.6
+    },
+    "points": [
+      {
+        "year": 2016,
+        "women": 33710,
+        "men": 33470,
+        "median": 33560,
+        "cpi": 76.2
+      },
+      {
+        "year": 2017,
+        "women": 34280,
+        "men": 34090,
+        "median": 34160,
+        "cpi": 77
+      },
+      {
+        "year": 2018,
+        "women": 35150,
+        "men": 35020,
+        "median": 35080,
+        "cpi": 79.7
+      },
+      {
+        "year": 2019,
+        "women": 36160,
+        "men": 36090,
+        "median": 36130,
+        "cpi": 81
+      },
+      {
+        "year": 2020,
+        "women": 36750,
+        "men": 36600,
+        "median": 36650,
+        "cpi": 81.6
+      },
+      {
+        "year": 2021,
+        "women": 38020,
+        "men": 37900,
+        "median": 37950,
+        "cpi": 85.8
+      },
+      {
+        "year": 2022,
+        "women": 39680,
+        "men": 39550,
+        "median": 39600,
+        "cpi": 91.4
+      },
+      {
+        "year": 2023,
+        "women": 41420,
+        "men": 41360,
+        "median": 41380,
+        "cpi": 95.7
+      },
+      {
+        "year": 2024,
+        "women": 43510,
+        "men": 43480,
+        "median": 43490,
+        "cpi": 98
+      },
+      {
+        "year": 2025,
+        "women": 45070,
+        "men": 45060,
+        "median": 45060,
+        "cpi": 100.9
+      }
+    ]
+  },
+  "workforce": {
+    "occupationCode": "4412",
+    "occupationLabel": "Postbud og postsorterere",
+    "quarter": 3,
+    "updated": "2026-11-05T07:00:00Z",
+    "points": [
+      {
+        "year": 2016,
+        "men": 3239,
+        "women": 2504,
+        "reportedTotal": 5743
+      },
+      {
+        "year": 2017,
+        "men": 2945,
+        "women": 2252,
+        "reportedTotal": 5197
+      },
+      {
+        "year": 2018,
+        "men": 2806,
+        "women": 2144,
+        "reportedTotal": 4950
+      },
+      {
+        "year": 2019,
+        "men": 2688,
+        "women": 2003,
+        "reportedTotal": 4691
+      },
+      {
+        "year": 2020,
+        "men": 2084,
+        "women": 1594,
+        "reportedTotal": 3678
+      },
+      {
+        "year": 2021,
+        "men": 2207,
+        "women": 1561,
+        "reportedTotal": 3768
+      },
+      {
+        "year": 2022,
+        "men": 2187,
+        "women": 1493,
+        "reportedTotal": 3680
+      },
+      {
+        "year": 2023,
+        "men": 2066,
+        "women": 1458,
+        "reportedTotal": 3524
+      },
+      {
+        "year": 2024,
+        "men": 2189,
+        "women": 1484,
+        "reportedTotal": 3673
+      },
+      {
+        "year": 2025,
+        "men": null,
+        "women": null,
+        "reportedTotal": null
+      },
+      {
+        "year": 2026,
+        "men": 2027,
+        "women": 1295,
+        "reportedTotal": 3322
+      }
+    ]
+  },
+  "comparison": {
+    "year": 2025,
+    "points": [
+      {
+        "occupationCode": "4412",
+        "occupationName": "Postbud og postsorterere",
+        "href": "/yrke/postbud-og-postsorterere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 45060,
+        "nominalGrowth": 3.6100252931708487,
+        "employees": null,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "8322",
+        "occupationName": "Bil-, drosje- og varebilførere",
+        "href": "/yrke/bil-drosje-og-varebilforere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 41570,
+        "nominalGrowth": 3.9250000000000007,
+        "employees": 16152,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "8331",
+        "occupationName": "Bussjåfører og trikkeførere",
+        "href": "/yrke/bussjaforer-og-trikkeforere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 47270,
+        "nominalGrowth": 4.394876325088348,
+        "employees": 17007,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "8332",
+        "occupationName": "Lastebil- og trailersjåfører",
+        "href": "/yrke/lastebil-og-trailersjaforer-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 47260,
+        "nominalGrowth": 4.165748291822791,
+        "employees": 27260,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "4321",
+        "occupationName": "Lagermedarbeidere og material-forvaltere",
+        "href": "/yrke/lagermedarbeidere-og-material-forvaltere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 48310,
+        "nominalGrowth": 4.2062122519413325,
+        "employees": 38732,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      }
+    ],
+    "inflation": {
+      "year": 2025,
+      "annualGrowth": 2.95918367346939,
+      "source": "SSB tabell 14700, november 2024 til november 2025"
+    },
+    "salaryPopulation": "Median månedslønn, begge kjønn, alle sektorer og arbeidstider.",
+    "employmentPopulation": "Lønnstakere (personer), begge kjønn og alle aldre, 3. kvartal 2025.",
+    "source": "SSB tabell 11418, 11658 og 14700"
+  },
+  "employerTerms": {
+    "employer": "Posten Bring AS",
+    "agreementParties": [
+      "Posten Bring AS",
+      "Fagforbundet"
+    ],
+    "agreement": "Overenskomst del B 2026–2028",
+    "sourceUrl": "https://apim-fagf-prod.azure-api.net/legacy/v1/Agreement/files/58b8e4b5-6d79-f111-ab0e-7ced8d2caa45/overenskomst.%20posten%20bring%20as,%20206-28.pdf",
+    "checkedAt": "2026-12-12",
+    "agreementFrom": "2026-04-01",
+    "agreementTo": "2028-03-31",
+    "scopeNote": "Vilkårene gjelder denne tariffavtalen, ikke automatisk alle postbud eller alle virksomheter.",
+    "weeklyHours": {
+      "ordinaryMaximum": 37.5,
+      "qualifyingShiftMaximum": 35.5,
+      "qualifyingShiftConditions": "Hovedsakelig nattarbeid, regelmessig søn- og helgedagsarbeid eller minst hver tredje søndag.",
+      "provisions": [
+        "3.1.1",
+        "3.1.2"
+      ],
+      "page": 11
+    },
+    "morningAndEveningSupplement": {
+      "amountPerHour": 33,
+      "currency": "NOK",
+      "days": [
+        "mandag",
+        "tirsdag",
+        "onsdag",
+        "torsdag",
+        "fredag"
+      ],
+      "timeWindows": [
+        {
+          "from": "06:00",
+          "to": "07:00"
+        },
+        {
+          "from": "17:00",
+          "to": "21:00"
+        }
+      ],
+      "ordinaryHoursOnly": true,
+      "provision": "5.1.3",
+      "page": 14,
+      "effectiveFrom": "2026-07-01",
+      "effectiveDateSourceUrl": "https://www.fagforbundet.no/globalassets/post-og-finans/2026.05.05.-protokoll-fagforbundet-b_del-2026.pdf"
+    },
+    "relevantTradeCertificateSupplement": {
+      "amountPerYearPerCertificate": 18600,
+      "currency": "NOK",
+      "requiresRelevanceAgreedByParties": true,
+      "provision": "7.6",
+      "page": 19
+    },
+    "settlementSummarySourceUrl": "https://www.fagforbundet.no/lonn-og-avtaler/spekter/posten-bring-as/"
+  },
+  "provenance": {
+    "salary": {
+      "tableId": "11418",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11418/",
+      "localSource": "src/lib/generated/occupation-median-timeseries.json",
+      "updated": "2026-08-28T06:00:00Z",
+      "filters": {
+        "MaaleMetode": "01",
+        "Yrke": "4412",
+        "Sektor": "ALLE",
+        "AvtaltVanlig": "0",
+        "ContentsCode": "Manedslonn",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "Tid": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "unit": "NOK per måned",
+      "measure": "Median",
+      "distributionLocalSource": "src/lib/generated/occupation-distribution-latest.json",
+      "contractedDistributionLocalSource": "src/lib/generated/occupation-contracted-distribution-latest.json",
+      "baselineYear": 2015
+    },
+    "inflation": {
+      "tableId": "14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "localSource": "src/lib/generated/inflation-quarter-series.json",
+      "updated": "2026-11-10T07:00:00Z",
+      "filters": {
+        "VareTjenesteGrp": "00",
+        "ContentsCode": "KpiIndMnd",
+        "Tid": [
+          "2015M11",
+          "2016M11",
+          "2017M11",
+          "2018M11",
+          "2019M11",
+          "2020M11",
+          "2021M11",
+          "2022M11",
+          "2023M11",
+          "2024M11",
+          "2025M11"
+        ]
+      },
+      "unit": "Indeks, 2025=100",
+      "referenceMonth": 11
+    },
+    "workforce": {
+      "tableId": "11658",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11658/",
+      "localSource": "src/lib/generated/occupation-workforce-timeseries.json",
+      "updated": "2026-11-05T07:00:00Z",
+      "filters": {
+        "Yrke": "4412",
+        "Alder": "999D",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "ContentsCode": "Lonsstakere",
+        "Tid": [
+          "2016K3",
+          "2017K3",
+          "2018K3",
+          "2019K3",
+          "2020K3",
+          "2021K3",
+          "2022K3",
+          "2023K3",
+          "2024K3",
+          "2025K3",
+          "2026K3"
+        ]
+      },
+      "unit": "personer",
+      "suppressed": [
+        {
+          "periodCode": "2025K3",
+          "genders": [
+            "0",
+            "1",
+            "2"
+          ],
+          "status": ":",
+          "note": "SSB har ikke publisert tall. Beholdt som null, ikke som null personer eller interpolert."
+        }
+      ]
+    },
+    "comparison": {
+      "occupationCodes": [
+        "4412",
+        "8322",
+        "8331",
+        "8332",
+        "4321"
+      ],
+      "salaryYears": [
+        "2024",
+        "2025"
+      ],
+      "employeePeriod": "2025K3",
+      "note": "Samme filtre som yrkets lønns- og lønnstakerserier, med de angitte yrkeskodene. Postbud og postsorterere mangler publisert antall lønnstakere i 2025K3; null beholdes."
+    }
+  }
+}
