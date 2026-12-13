@@ -1,0 +1,35 @@
+import snapshot from "@/content/blog/data/geolog-lonn-2025.json";
+import { BlogGenderSalaryExplorer } from "@/components/blog-gender-salary-explorer";
+import { OccupationSalaryComparisonExplorer } from "@/components/occupation-salary-comparison-explorer";
+import { RealWageGrowthExplorer } from "@/components/real-wage-growth-explorer";
+import { SalaryGenderGapExplorer } from "@/components/salary-gender-gap-explorer";
+import { WorkforceGrowthExplorer } from "@/components/workforce-growth-explorer";
+import type { OccupationSalaryComparisonDataset } from "@/lib/occupation-salary-comparison";
+import type { RealWageDataset } from "@/lib/real-wage-growth";
+import type { SalaryGenderGapDataset } from "@/lib/salary-gender-gap";
+import type { WorkforceGrowthDataset } from "@/lib/workforce-growth";
+
+const comparison = snapshot.comparison satisfies OccupationSalaryComparisonDataset;
+const realWage = snapshot.realWage satisfies RealWageDataset;
+const genderGap = snapshot.genderGap satisfies SalaryGenderGapDataset;
+const workforce = snapshot.workforce satisfies WorkforceGrowthDataset;
+
+export function GeologistGenderSalaryExplorer() {
+  return <BlogGenderSalaryExplorer {...snapshot.genderSalary} />;
+}
+
+export function GeologistOccupationSalaryComparisonExplorer() {
+  return <OccupationSalaryComparisonExplorer dataset={comparison} selectedOccupationCode="2114" />;
+}
+
+export function GeologistRealWageGrowthExplorer() {
+  return <RealWageGrowthExplorer dataset={realWage} />;
+}
+
+export function GeologistSalaryGenderGapExplorer() {
+  return <SalaryGenderGapExplorer dataset={genderGap} />;
+}
+
+export function GeologistWorkforceGrowthExplorer() {
+  return <WorkforceGrowthExplorer dataset={workforce} />;
+}

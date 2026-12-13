@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-12",
+  "occupation": {
+    "code": "3154",
+    "label": "Flygeledere",
+    "href": "/yrke/flygeledere-lonn",
+    "styrk98Code": "3144101",
+    "styrk98Label": "FLYGELEDER",
+    "mappingSource": "src/lib/ssb/426.csv",
+    "descriptionId": "y_flygeleder",
+    "descriptionSource": "https://utdanning.no/yrker/beskrivelse/flygeleder",
+    "descriptionLocalSource": "src/lib/utdanning/yrkesbeskrivelser.json",
+    "descriptionVerifiedAt": "2025-09-12"
+  },
+  "mainSalary": {
+    "year": 2025,
+    "measure": "Median månedslønn",
+    "monthlyMedian": 121910,
+    "monthlyAverage": 112510,
+    "monthlyP25": 80450,
+    "monthlyP75": 145780,
+    "monthlyContractedMedian": 117990,
+    "annualMedianConversion": 1462920,
+    "annualConversionFactor": 12,
+    "monthlyHours": 162.5,
+    "hourlyMedianEstimate": 750.2153846153847,
+    "source": "SSB tabell 11418",
+    "sourceUrl": "https://www.ssb.no/statbank/table/11418/"
+  },
+  "salaryGrowth": {
+    "title": "Slik har lønnen til flygeledere utviklet seg",
+    "subtitle": "Median månedslønn fra 2016 til 2025",
+    "source": "SSB tabell 11418",
+    "note": "Median månedslønn for begge kjønn, alle sektorer og arbeidstider. Nominelle beløp; inflasjonsjustering bruker KPI i november for hvert år og 2025-prisnivå. Års- og timebeløp er omregninger, ikke observerte årsutbetalinger eller avtalte timesatser.",
+    "points": [
+      {
+        "year": 2016,
+        "value": 77970
+      },
+      {
+        "year": 2017,
+        "value": 81750
+      },
+      {
+        "year": 2018,
+        "value": 86860
+      },
+      {
+        "year": 2019,
+        "value": 89470
+      },
+      {
+        "year": 2020,
+        "value": 103670
+      },
+      {
+        "year": 2021,
+        "value": 96690
+      },
+      {
+        "year": 2022,
+        "value": 104540
+      },
+      {
+        "year": 2023,
+        "value": 113070
+      },
+      {
+        "year": 2024,
+        "value": 119730
+      },
+      {
+        "year": 2025,
+        "value": 121910
+      }
+    ],
+    "womenPoints": [
+      {
+        "year": 2016,
+        "value": 65660
+      },
+      {
+        "year": 2017,
+        "value": 71410
+      },
+      {
+        "year": 2018,
+        "value": 74630
+      },
+      {
+        "year": 2019,
+        "value": 76630
+      },
+      {
+        "year": 2020,
+        "value": 83090
+      },
+      {
+        "year": 2021,
+        "value": 82120
+      },
+      {
+        "year": 2022,
+        "value": 86920
+      },
+      {
+        "year": 2023,
+        "value": 93010
+      },
+      {
+        "year": 2024,
+        "value": 96830
+      },
+      {
+        "year": 2025,
+        "value": 101410
+      }
+    ],
+    "menPoints": [
+      {
+        "year": 2016,
+        "value": 86520
+      },
+      {
+        "year": 2017,
+        "value": 91630
+      },
+      {
+        "year": 2018,
+        "value": 90950
+      },
+      {
+        "year": 2019,
+        "value": 95070
+      },
+      {
+        "year": 2020,
+        "value": 113200
+      },
+      {
+        "year": 2021,
+        "value": 104450
+      },
+      {
+        "year": 2022,
+        "value": 110410
+      },
+      {
+        "year": 2023,
+        "value": 117550
+      },
+      {
+        "year": 2024,
+        "value": 121030
+      },
+      {
+        "year": 2025,
+        "value": 123970
+      }
+    ],
+    "inflation": {
+      "source": "SSB tabell 14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "referenceMonth": "November",
+      "updated": "2026-11-10T07:00:00Z",
+      "points": [
+        {
+          "year": 2016,
+          "value": 76.2
+        },
+        {
+          "year": 2017,
+          "value": 77
+        },
+        {
+          "year": 2018,
+          "value": 79.7
+        },
+        {
+          "year": 2019,
+          "value": 81
+        },
+        {
+          "year": 2020,
+          "value": 81.6
+        },
+        {
+          "year": 2021,
+          "value": 85.8
+        },
+        {
+          "year": 2022,
+          "value": 91.4
+        },
+        {
+          "year": 2023,
+          "value": 95.7
+        },
+        {
+          "year": 2024,
+          "value": 98
+        },
+        {
+          "year": 2025,
+          "value": 100.9
+        }
+      ]
+    }
+  },
+  "genderSalary": {
+    "occupationLabel": "Flygeledere",
+    "period": "2025",
+    "source": "SSB tabell 11418",
+    "womenMonthlyMedian": 101410,
+    "menMonthlyMedian": 123970,
+    "monthlyHours": 162.5
+  },
+  "genderGap": {
+    "title": "Lønnsforskjellen mellom kvinnelige og mannlige flygeledere",
+    "source": "SSB tabell 11418",
+    "points": [
+      {
+        "year": 2016,
+        "women": 65660,
+        "men": 86520
+      },
+      {
+        "year": 2017,
+        "women": 71410,
+        "men": 91630
+      },
+      {
+        "year": 2018,
+        "women": 74630,
+        "men": 90950
+      },
+      {
+        "year": 2019,
+        "women": 76630,
+        "men": 95070
+      },
+      {
+        "year": 2020,
+        "women": 83090,
+        "men": 113200
+      },
+      {
+        "year": 2021,
+        "women": 82120,
+        "men": 104450
+      },
+      {
+        "year": 2022,
+        "women": 86920,
+        "men": 110410
+      },
+      {
+        "year": 2023,
+        "women": 93010,
+        "men": 117550
+      },
+      {
+        "year": 2024,
+        "women": 96830,
+        "men": 121030
+      },
+      {
+        "year": 2025,
+        "women": 101410,
+        "men": 123970
+      }
+    ]
+  },
+  "realWage": {
+    "title": "Reallønnsutvikling for flygeledere",
+    "source": "SSB tabell 11418 og 14700",
+    "baseline": {
+      "year": 2015,
+      "women": 59600,
+      "men": 87110,
+      "median": 75610,
+      "cpi": 73.6
+    },
+    "points": [
+      {
+        "year": 2016,
+        "women": 65660,
+        "men": 86520,
+        "median": 77970,
+        "cpi": 76.2
+      },
+      {
+        "year": 2017,
+        "women": 71410,
+        "men": 91630,
+        "median": 81750,
+        "cpi": 77
+      },
+      {
+        "year": 2018,
+        "women": 74630,
+        "men": 90950,
+        "median": 86860,
+        "cpi": 79.7
+      },
+      {
+        "year": 2019,
+        "women": 76630,
+        "men": 95070,
+        "median": 89470,
+        "cpi": 81
+      },
+      {
+        "year": 2020,
+        "women": 83090,
+        "men": 113200,
+        "median": 103670,
+        "cpi": 81.6
+      },
+      {
+        "year": 2021,
+        "women": 82120,
+        "men": 104450,
+        "median": 96690,
+        "cpi": 85.8
+      },
+      {
+        "year": 2022,
+        "women": 86920,
+        "men": 110410,
+        "median": 104540,
+        "cpi": 91.4
+      },
+      {
+        "year": 2023,
+        "women": 93010,
+        "men": 117550,
+        "median": 113070,
+        "cpi": 95.7
+      },
+      {
+        "year": 2024,
+        "women": 96830,
+        "men": 121030,
+        "median": 119730,
+        "cpi": 98
+      },
+      {
+        "year": 2025,
+        "women": 101410,
+        "men": 123970,
+        "median": 121910,
+        "cpi": 100.9
+      }
+    ]
+  },
+  "workforce": {
+    "occupationCode": "3154",
+    "occupationLabel": "Flygeledere",
+    "quarter": 3,
+    "updated": "2026-11-05T07:00:00Z",
+    "points": [
+      {
+        "year": 2016,
+        "men": 416,
+        "women": 147,
+        "reportedTotal": 563
+      },
+      {
+        "year": 2017,
+        "men": 403,
+        "women": 146,
+        "reportedTotal": 549
+      },
+      {
+        "year": 2018,
+        "men": 418,
+        "women": 136,
+        "reportedTotal": 554
+      },
+      {
+        "year": 2019,
+        "men": 405,
+        "women": 140,
+        "reportedTotal": 545
+      },
+      {
+        "year": 2020,
+        "men": 373,
+        "women": 130,
+        "reportedTotal": 503
+      },
+      {
+        "year": 2021,
+        "men": 356,
+        "women": 125,
+        "reportedTotal": 481
+      },
+      {
+        "year": 2022,
+        "men": 352,
+        "women": 117,
+        "reportedTotal": 469
+      },
+      {
+        "year": 2023,
+        "men": 358,
+        "women": 117,
+        "reportedTotal": 475
+      },
+      {
+        "year": 2024,
+        "men": 351,
+        "women": 118,
+        "reportedTotal": 469
+      },
+      {
+        "year": 2025,
+        "men": null,
+        "women": null,
+        "reportedTotal": null
+      },
+      {
+        "year": 2026,
+        "men": 403,
+        "women": 132,
+        "reportedTotal": 535
+      }
+    ]
+  },
+  "comparison": {
+    "year": 2025,
+    "points": [
+      {
+        "occupationCode": "3154",
+        "occupationName": "Flygeledere",
+        "href": "/yrke/flygeledere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 121910,
+        "nominalGrowth": 1.8207633842812987,
+        "employees": null,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "3153",
+        "occupationName": "Flygere",
+        "href": "/yrke/flygere-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 118440,
+        "nominalGrowth": 1.7963042544048236,
+        "employees": 2237,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "3155",
+        "occupationName": "Teknikere innen luftfartssikkerhet",
+        "href": "/yrke/teknikere-innen-luftfartssikkerhet-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 87240,
+        "nominalGrowth": 14.03921568627451,
+        "employees": 607,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "7232",
+        "occupationName": "Mekanikere innen flytekniske fag",
+        "href": "/yrke/mekanikere-innen-flytekniske-fag-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 65810,
+        "nominalGrowth": 7.042940793754071,
+        "employees": 1181,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      },
+      {
+        "occupationCode": "5111",
+        "occupationName": "Flyverter, båtverter mv.",
+        "href": "/yrke/flyverter-batverter-mv-lonn",
+        "year": 2025,
+        "medianMonthlySalary": 41510,
+        "nominalGrowth": 6.709511568123383,
+        "employees": 2855,
+        "employeesPeriodLabel": "3. kvartal 2025",
+        "source": "SSB tabell 11418 og 11658"
+      }
+    ],
+    "inflation": {
+      "year": 2025,
+      "annualGrowth": 2.95918367346939,
+      "source": "SSB tabell 14700, november 2024 til november 2025"
+    },
+    "salaryPopulation": "Median månedslønn, begge kjønn, alle sektorer og arbeidstider.",
+    "employmentPopulation": "Lønnstakere (personer), begge kjønn og alle aldre, 3. kvartal 2025.",
+    "source": "SSB tabell 11418, 11658 og 14700"
+  },
+  "employerSalary": {
+    "employer": "Avinor Flysikring AS",
+    "sourceUrl": "https://om.avinor.no/karriere/flygeleder/ofte-stilte-sporsmal-og-svar/",
+    "checkedAt": "2026-12-12",
+    "effectiveDate": "2026-10-01",
+    "currency": "NOK",
+    "traineeAnnualSalary": 451200,
+    "traineeMonthlyConversion": 37600,
+    "qualifiedStartingAnnualSalary": 703000,
+    "qualifiedStartingMonthlyConversion": 58583.333333333336,
+    "annualConversionFactor": 12,
+    "education": {
+      "initialYearLocation": "CANI, Praha, Tsjekkia",
+      "initialTuitionPaidByEmployer": true,
+      "initialLivingCostsPaidByStudent": true,
+      "initialLoanAndGrantMayBeAvailable": true,
+      "traineeEmployment": "Midlertidig ansettelse etter fullført første år ved CANI",
+      "serviceCommitmentYears": 3,
+      "serviceLocationChosenByEmployer": true
+    },
+    "experienceData": {
+      "sourceUrl": "https://kommunikasjon.ntb.no/pressemelding/19035694/fakta-om-flygelederstreiken-og-konsekvensene-for-flytrafikken?lang=no&publisherId=17421123",
+      "publisher": "Avinor",
+      "publishedAt": "2026-08-24",
+      "salaryAsOf": "2026-03-31",
+      "employeesWith20YearsSalarySeniority": 287,
+      "shareWith20YearsSalarySeniorityPercent": 56,
+      "topStepFixedAnnualSalary": 1635000,
+      "topStepDefinition": "Grunnlønn og fast UB-tillegg på lønnstrinn 20 før tariffoppgjøret i 2026; ikke en oppdatert sats fra oktober 2026."
+    }
+  },
+  "provenance": {
+    "salary": {
+      "tableId": "11418",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11418/",
+      "localSource": "src/lib/generated/occupation-median-timeseries.json",
+      "updated": "2026-08-28T06:00:00Z",
+      "filters": {
+        "MaaleMetode": "01",
+        "Yrke": "3154",
+        "Sektor": "ALLE",
+        "AvtaltVanlig": "0",
+        "ContentsCode": "Manedslonn",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "Tid": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ]
+      },
+      "unit": "NOK per måned",
+      "measure": "Median",
+      "distributionLocalSource": "src/lib/generated/occupation-distribution-latest.json",
+      "contractedDistributionLocalSource": "src/lib/generated/occupation-contracted-distribution-latest.json",
+      "baselineYear": 2015
+    },
+    "inflation": {
+      "tableId": "14700",
+      "sourceUrl": "https://www.ssb.no/statbank/table/14700/",
+      "localSource": "src/lib/generated/inflation-quarter-series.json",
+      "updated": "2026-11-10T07:00:00Z",
+      "filters": {
+        "VareTjenesteGrp": "00",
+        "ContentsCode": "KpiIndMnd",
+        "Tid": [
+          "2015M11",
+          "2016M11",
+          "2017M11",
+          "2018M11",
+          "2019M11",
+          "2020M11",
+          "2021M11",
+          "2022M11",
+          "2023M11",
+          "2024M11",
+          "2025M11"
+        ]
+      },
+      "unit": "Indeks, 2025=100",
+      "referenceMonth": 11
+    },
+    "workforce": {
+      "tableId": "11658",
+      "sourceUrl": "https://www.ssb.no/statbank/table/11658/",
+      "localSource": "src/lib/generated/occupation-workforce-timeseries.json",
+      "updated": "2026-11-05T07:00:00Z",
+      "filters": {
+        "Yrke": "3154",
+        "Alder": "999D",
+        "Kjonn": [
+          "0",
+          "1",
+          "2"
+        ],
+        "ContentsCode": "Lonsstakere",
+        "Tid": [
+          "2016K3",
+          "2017K3",
+          "2018K3",
+          "2019K3",
+          "2020K3",
+          "2021K3",
+          "2022K3",
+          "2023K3",
+          "2024K3",
+          "2025K3",
+          "2026K3"
+        ]
+      },
+      "unit": "personer",
+      "suppressed": [
+        {
+          "periodCode": "2025K3",
+          "genders": [
+            "0",
+            "1",
+            "2"
+          ],
+          "status": ":",
+          "note": "SSB har ikke publisert tall. Beholdt som null, ikke som null personer eller interpolert."
+        }
+      ]
+    },
+    "comparison": {
+      "occupationCodes": [
+        "3154",
+        "3153",
+        "3155",
+        "7232",
+        "5111"
+      ],
+      "salaryYears": [
+        "2024",
+        "2025"
+      ],
+      "employeePeriod": "2025K3",
+      "note": "Samme filtre som yrkets lønns- og lønnstakerserier, med de angitte yrkeskodene. Flyverter, båtverter mv. er en bredere yrkesgruppe enn bare kabinansatte i luftfarten. Flygeledere mangler publisert antall lønnstakere i 2025K3; null beholdes."
+    }
+  }
+}

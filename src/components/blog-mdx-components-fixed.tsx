@@ -9,6 +9,27 @@ import {
 } from "@/components/blog-areal-planner-salary-chart";
 import { BlogSalaryGrowthExplorer } from "@/components/blog-salary-growth-explorer";
 import {
+  GeologistGenderSalaryExplorer,
+  GeologistOccupationSalaryComparisonExplorer,
+  GeologistRealWageGrowthExplorer,
+  GeologistSalaryGenderGapExplorer,
+  GeologistWorkforceGrowthExplorer,
+} from "@/components/blog-geologist-salary-charts";
+import {
+  PostalWorkerGenderSalaryExplorer,
+  PostalWorkerOccupationSalaryComparisonExplorer,
+  PostalWorkerRealWageGrowthExplorer,
+  PostalWorkerSalaryGenderGapExplorer,
+  PostalWorkerWorkforceGrowthExplorer,
+} from "@/components/blog-postal-worker-salary-charts";
+import {
+  AirTrafficControllerGenderSalaryExplorer,
+  AirTrafficControllerOccupationSalaryComparisonExplorer,
+  AirTrafficControllerRealWageGrowthExplorer,
+  AirTrafficControllerSalaryGenderGapExplorer,
+  AirTrafficControllerWorkforceGrowthExplorer,
+} from "@/components/blog-air-traffic-controller-salary-charts";
+import {
   StoreWorkerGenderSalaryExplorer,
   StoreWorkerOccupationSalaryComparisonExplorer,
   StoreWorkerRealWageGrowthExplorer,
@@ -389,6 +410,21 @@ export function buildBlogMdxComponentsFixed(tableOfContents: BlogTableOfContents
     BilpleieSalaryEditorialChart,
     ArealPlannerGenderSalaryCards,
     BlogSalaryGrowthExplorer,
+    GeologistGenderSalaryExplorer,
+    GeologistOccupationSalaryComparisonExplorer,
+    GeologistRealWageGrowthExplorer,
+    GeologistSalaryGenderGapExplorer,
+    GeologistWorkforceGrowthExplorer,
+    PostalWorkerGenderSalaryExplorer,
+    PostalWorkerOccupationSalaryComparisonExplorer,
+    PostalWorkerRealWageGrowthExplorer,
+    PostalWorkerSalaryGenderGapExplorer,
+    PostalWorkerWorkforceGrowthExplorer,
+    AirTrafficControllerGenderSalaryExplorer,
+    AirTrafficControllerOccupationSalaryComparisonExplorer,
+    AirTrafficControllerRealWageGrowthExplorer,
+    AirTrafficControllerSalaryGenderGapExplorer,
+    AirTrafficControllerWorkforceGrowthExplorer,
     StoreWorkerGenderSalaryExplorer,
     StoreWorkerOccupationSalaryComparisonExplorer,
     StoreWorkerRealWageGrowthExplorer,
