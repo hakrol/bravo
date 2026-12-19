@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/blogg/postbud-lonn",
+        destination: "/blogg/hva-tjener-et-postbud",
+        permanent: true,
+      },
+      {
+        source: "/blogg/geolog-lonn",
+        destination: "/blogg/hva-tjener-en-geolog",
+        permanent: true,
+      },
+      {
         source: "/minstelonn-elektriker",
         destination: "/minstelonn/minstelonn-elektriker",
         permanent: true,

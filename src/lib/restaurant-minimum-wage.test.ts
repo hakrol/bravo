@@ -27,5 +27,15 @@ test("velger riktig sats på periodegrensene", () => {
 
 test("foreslått 2026-sats returneres aldri som gjeldende sats", () => {
   assert.equal(getRestaurantMinimumWageForDate("2026-09-26")?.adultRate, 204.79);
-  assert.equal(restaurantMinimumWageRates.find((rate) => rate.status === "proposed")?.adultRate, 215.29);
+  const proposal = { ...restaurantMinimumWageRates.at(-1)!, effectiveFrom: null, status: "proposed" as const, adultRate: 999 };
+  assert.equal(getRestaurantMinimumWageForDate("2026-12-13", [...restaurantMinimumWageRates, proposal])?.adultRate, 215.29);
+});
+
+test("novembervedtaket endrer både voksen- og ungdomssatsene fra riktig dato", () => {
+  assert.equal(getRestaurantMinimumWageForDate("2026-11-05")?.adultRate, 204.79);
+  const current = getRestaurantMinimumWageForDate("2026-11-06");
+  assert.equal(current?.adultRate, 215.29);
+  assert.equal(current?.under17Rate, 153.08);
+  assert.equal(current?.age17Rate, 162.58);
+  assert.equal(current?.age18Rate, 176.84);
 });

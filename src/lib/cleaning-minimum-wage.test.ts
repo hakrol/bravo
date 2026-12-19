@@ -20,6 +20,7 @@ const boundaries = [
   ["2023-06-14", 204.54], ["2023-06-15", 216.04],
   ["2024-10-31", 216.04], ["2024-11-01", 227.54],
   ["2025-06-14", 227.54], ["2025-06-15", 236.54],
+  ["2026-11-05", 236.54], ["2026-11-06", 247.29],
 ] as const;
 
 for (const [date, expected] of boundaries) {
@@ -28,7 +29,8 @@ for (const [date, expected] of boundaries) {
 
 test("foreslått sats kan aldri returneres som dagens sats", () => {
   assert.equal(getCleaningMinimumWageForDate("2026-09-20")?.adultRate, 236.54);
-  assert.equal(cleaningMinimumWageRates.find((rate) => rate.status === "proposed")?.adultRate, 247.29);
+  const proposal = { ...cleaningMinimumWageRates.at(-1)!, effectiveFrom: null, status: "proposed" as const, adultRate: 999 };
+  assert.equal(getCleaningMinimumWageForDate("2026-12-13", [...cleaningMinimumWageRates, proposal])?.adultRate, 247.29);
 });
 
 test("beregner siste prosentendring korrekt", () => {
@@ -36,8 +38,8 @@ test("beregner siste prosentendring korrekt", () => {
   const current = cleaningImplementedMinimumWageRates.at(-1);
   assert.ok(previous && current);
   const change = calculateCleaningRateChange(current, previous);
-  assert.equal(Number(change?.amount.toFixed(2)), 9);
-  assert.equal(Number(change?.percent.toFixed(1)), 4);
+  assert.equal(Number(change?.amount.toFixed(2)), 10.75);
+  assert.equal(Number(change?.percent.toFixed(1)), 4.5);
 });
 
 test("avviser overlapp", () => {

@@ -1,3 +1,4 @@
+import { MinimumWageCalculatorLink } from "@/components/minimum-wage-calculator-link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -70,16 +71,16 @@ export default function MinstelonnByggPage() {
   const today = new Date().toISOString().slice(0, 10);
   const currentRate = getConstructionMinimumWageForDate(today);
   if (!currentRate) throw new Error(`Fant ingen byggsats som gjelder ${today}.`);
-  const proposedRate = constructionMinimumWageRates.find((item) => item.status === "proposed");
-  if (!proposedRate) throw new Error("Fant ikke foreslåtte byggsatser for 2026.");
+  const decisionRate = constructionMinimumWageRates.find((item) => item.status === "active");
+  if (!decisionRate) throw new Error("Fant ikke vedtatte byggsatser for 2026.");
   const firstRate = constructionImplementedMinimumWageRates[0];
   const previousRate = constructionImplementedMinimumWageRates.at(-2);
   const fiveYearRate = getConstructionMinimumWageForDate("2020-12-31");
   if (!firstRate || !previousRate || !fiveYearRate) throw new Error("Mangler sammenlignbare historiske byggsatser.");
   const minimumWageGrowth = [
-    { label: "Siste satsendring", period: "2024–2025", previous: previousRate },
-    { label: "Fem års vekst", period: "2020–2025", previous: fiveYearRate },
-    { label: "Siden 2016", period: "2016–2025", previous: firstRate },
+    { label: "Siste satsendring", period: "2025–2026", previous: previousRate },
+    { label: "Siden 2020", period: "2020–2026", previous: fiveYearRate },
+    { label: "Siden 2016", period: "2016–2026", previous: firstRate },
   ].map((item) => ({
     ...item,
     categories: [
@@ -96,7 +97,7 @@ export default function MinstelonnByggPage() {
     { label: "Ufaglært, uten erfaring", rate: currentRate.unskilledNoExperienceRate, note: "Uten dokumentert bransjeerfaring" },
     { label: "Under 18 år", rate: currentRate.under18Rate, note: "Arbeidstaker under 18 år" },
   ];
-  const faqItems = getFaqItems(currentRate.skilledRate, currentRate.unskilledNoExperienceRate, currentRate.unskilledOneYearRate, currentRate.under18Rate, proposedRate.skilledRate);
+  const faqItems = getFaqItems(currentRate.skilledRate, currentRate.unskilledNoExperienceRate, currentRate.unskilledOneYearRate, currentRate.under18Rate);
   const structuredData = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Hjem", item: getAbsoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Minstelønn", item: getAbsoluteUrl("/minstelonn") }, { "@type": "ListItem", position: 3, name: "Minstelønn i bygg", item: getAbsoluteUrl(pagePath) }] },
     { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: getAbsoluteUrl(pagePath), inLanguage: "nb-NO", dateModified: currentRate.verifiedAt },
@@ -109,6 +110,7 @@ export default function MinstelonnByggPage() {
       <div className="relative mx-auto max-w-7xl">
         <StickyLeftAdRail />
         <ArticleBreadcrumbs href="/minstelonn" section="Minstelønn" title="Bygg" />
+        <MinimumWageCalculatorLink />
 
         <div className="relative mx-auto mt-7 max-w-[1080px] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#fbfdfb_48%,#edf5ef_100%)] px-5 py-9 sm:px-10 lg:min-h-[400px] lg:px-[230px] lg:py-11">
           <div aria-hidden="true" className="absolute -left-20 top-10 hidden size-64 rotate-12 rounded-[38px] bg-[#dfeee3] lg:block" />
@@ -134,8 +136,8 @@ export default function MinstelonnByggPage() {
 
         <div className="mx-auto mt-7 max-w-[900px] rounded-[11px] border border-amber-700/25 bg-amber-50 px-5 py-5 sm:px-7">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Viktig status i 2026</p>
-          <h2 className="mt-2 text-xl font-semibold text-slate-950">{formatRate(proposedRate.skilledRate)} er foreslått – ikke vedtatt som lovpålagt sats</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">Tariffnemndas sak står fortsatt som <strong>{constructionAllmenngjoringStatus2026.status}</strong>. Tariffsatsen gjelder fra 1. april 2026 i tariffbundne arbeidsforhold, men dagens allmenngjorte fagarbeidersats er fortsatt {formatRate(currentRate.skilledRate)}.</p>
+          <h2 className="mt-2 text-xl font-semibold text-slate-950">{formatRate(decisionRate.skilledRate)} er gjeldende lovpålagt sats</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Den nye forskriften er <strong>{constructionAllmenngjoringStatus2026.status}</strong>. Satsene ble allmenngjort fra 6. november 2026. Gjeldende fagarbeidersats er {formatRate(currentRate.skilledRate)}.</p>
           <SourceLine href={constructionAllmenngjoringStatus2026.sourceUrl} label="Tariffnemnda – byggfag" />
         </div>
 
@@ -164,14 +166,14 @@ export default function MinstelonnByggPage() {
           <Section id="satser" title="Minstelønn etter fagbrev og erfaring">
             <p>Satsen bestemmes av fagbrev, relevant bransjeerfaring og alder. Den er et lovpålagt gulv for arbeid som omfattes av forskriften, ikke et uttrykk for vanlig lønn i yrket.</p>
             <DataTable headers={["Kategori", "Minstelønn per time", "Gjelder fra"]} rows={rateCards.map((item) => [<span key="category"><strong className="block text-slate-950">{item.label}</strong><span className="text-xs text-slate-500">{item.note}</span></span>, <strong className="text-lg tabular-nums text-[#15533d]" key="rate">{formatRate(item.rate)}</strong>, formatDate(currentRate.effectiveFrom)])} />
-            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§4`} label="Lovdata, § 4" />
+            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§4`} label="Arbeidstilsynet, § 4" />
           </Section>
 
           <Section id="virkeomrade" title="Hvem gjelder minstelønnen for?">
             <p>Forskriften gjelder faglærte og ufaglærte arbeidstakere som utfører bygningsarbeid på byggeplasser. Arbeidet som faktisk utføres og tilknytningen til byggearbeidet er avgjørende – ikke yrkestittelen alene.</p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{coveredTrades.map((trade) => trade.href ? <Link className="group flex items-center gap-3 rounded-[9px] border border-[#dce9e1] bg-[#f5faf7] px-4 py-3 text-sm font-medium text-slate-800 transition hover:border-[#93b4a5] hover:bg-[#edf7f1] hover:text-[#15533d]" href={trade.href} key={trade.label}><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#15533d]" /><span className="group-hover:underline">{trade.label}</span><span aria-hidden="true" className="ml-auto text-[#15533d]">→</span></Link> : <div className="flex items-center gap-3 rounded-[9px] border border-[#dce9e1] bg-[#f5faf7] px-4 py-3 text-sm font-medium text-slate-800" key={trade.label}><span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[#15533d]" />{trade.label}</div>)}</div>
             <p>Verkstedarbeidere, reparatører, sjåfører og lagerarbeidere kan også omfattes når arbeidet faller innenfor virkeområdet. «Bygg og anlegg» som bred næringskategori betyr derfor ikke automatisk at alle arbeidstakere omfattes.</p>
-            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§2`} label="Lovdata, virkeområde" />
+            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§2`} label="Arbeidstilsynet, virkeområde" />
           </Section>
 
           <Section id="fagarbeider" title="Hva er en fagarbeider – og hva betyr ett års erfaring?">
@@ -193,7 +195,7 @@ export default function MinstelonnByggPage() {
               ["Ufaglært med minst ett år", formatRate(currentRate.unskilledOneYearRate), formatRate(constructionTariff2026.unskilledOneYearRate)],
               ["Under 18 år", formatRate(currentRate.under18Rate), formatRate(constructionTariff2026.under18Rate)],
             ]} />
-            <div className="rounded-[9px] border-l-4 border-amber-500 bg-amber-50 px-5 py-4 text-sm leading-6 text-slate-800"><strong>Ikke bruk 276,48 kroner som dagens lovpålagte sats.</strong> Tariffnemndas utkast mangler fortsatt ikrafttredelsesdato. Målet om ikrafttredelse innen utgangen av oktober 2026 er ikke et vedtak.</div>
+            <div className="rounded-[9px] border-l-4 border-emerald-700 bg-emerald-50 px-5 py-4 text-sm leading-6 text-slate-800"><strong>De nye satsene er allmenngjort fra 6. november 2026.</strong> Fagarbeidersatsen er 276,48 kroner per time. Tariffavtalen kan i tillegg gi andre rettigheter.</div>
             <SourceLine href={constructionTariff2026.sourceUrl} label="NHO Byggenæringen – lønns- og satstabeller" />
           </Section>
 
@@ -209,7 +211,7 @@ export default function MinstelonnByggPage() {
           <Section id="reise" title="Reise, kost og losji ved arbeid borte">
             <p>Når et oppdrag krever overnatting utenfor hjemmet, skal arbeidsgiver dekke nødvendige reiseutgifter ved begynnelsen og slutten av oppdraget. Før avreise skal det også være avtalt hvordan kost og losji ordnes.</p>
             <div className="grid gap-4 md:grid-cols-3"><InfoCard title="Reise">Nødvendig reise ved oppdragets start og slutt skal dekkes.</InfoCard><InfoCard title="Kost">Arbeidsgiver kan sørge for mat, bruke fast diettsats eller refundere dokumenterte utgifter.</InfoCard><InfoCard title="Losji">Arbeidsgiver skal som hovedregel sørge for losji, eller avtale en annen dekkende ordning.</InfoCard></div>
-            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§5`} label="Lovdata, reise, kost og losji" />
+            <SourceLine href={`${constructionMinimumWageRules.regulationUrl}#§5`} label="Arbeidstilsynet, reise, kost og losji" />
           </Section>
 
           <Section id="arbeidstoy" title="Arbeidstøy og vernesko skal holdes av arbeidsgiver">
@@ -236,7 +238,7 @@ export default function MinstelonnByggPage() {
             <div className="divide-y divide-slate-200 border-y border-slate-200">{faqItems.map((item) => <details className="group py-5" key={item.question}><summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-lg font-semibold leading-7 text-slate-950 marker:hidden"><span>{item.question}</span><span aria-hidden="true" className="text-2xl font-normal text-[var(--primary)] transition-transform group-open:rotate-45">+</span></summary><p className="mt-4 max-w-3xl text-base leading-7 text-slate-700">{item.answer}</p></details>)}</div>
           </Section>
 
-          <section className="py-10" aria-labelledby="kilder-title"><h2 className="text-2xl font-bold text-slate-950" id="kilder-title">Kilder og metode</h2><p className="mt-4 max-w-3xl text-base leading-7 text-slate-700">Satsene er kontrollert mot gjeldende og historiske forskrifter hos Lovdata, Arbeidstilsynet og Tariffnemnda. Tariffopplysningene er holdt separat fra allmenngjort minstelønn. SSB-tallene er statistiske medianer for 2025.</p><ul className="mt-5 grid gap-2 text-sm font-medium text-[var(--primary)]"><li><a className="hover:underline" href={constructionMinimumWageRules.labourInspectionUrl}>Arbeidstilsynet – gjeldende minstelønn ↗</a></li><li><a className="hover:underline" href={constructionMinimumWageRules.regulationUrl}>Lovdata – gjeldende byggeforskrift ↗</a></li><li><a className="hover:underline" href={constructionAllmenngjoringStatus2026.sourceUrl}>Tariffnemnda – byggfag 2026 ↗</a></li></ul></section>
+          <section className="py-10" aria-labelledby="kilder-title"><h2 className="text-2xl font-bold text-slate-950" id="kilder-title">Kilder og metode</h2><p className="mt-4 max-w-3xl text-base leading-7 text-slate-700">Satsene er kontrollert mot gjeldende og historiske forskrifter hos Lovdata, Arbeidstilsynet og Tariffnemnda. Tariffopplysningene er holdt separat fra allmenngjort minstelønn. SSB-tallene er statistiske medianer for 2025.</p><ul className="mt-5 grid gap-2 text-sm font-medium text-[var(--primary)]"><li><a className="hover:underline" href={constructionMinimumWageRules.labourInspectionUrl}>Arbeidstilsynet – gjeldende minstelønn ↗</a></li><li><a className="hover:underline" href={constructionMinimumWageRules.regulationUrl}>Arbeidstilsynet – gjeldende byggeforskrift ↗</a></li><li><a className="hover:underline" href={constructionAllmenngjoringStatus2026.sourceUrl}>Tariffnemnda – byggfag 2026 ↗</a></li></ul></section>
         </div>
       </div>
     </main>
@@ -250,7 +252,7 @@ function Metric({ label, value }: { label: string; value: string }) { return <di
 function SourceLine({ href, label }: { href: string; label: string }) { return <p className="text-xs leading-5 text-slate-500">Kilde: <a className="font-semibold text-[var(--primary)] hover:underline" href={href}>{label} ↗</a></p>; }
 function DataTable({ headers, minWidth = "650px", rows }: { headers: string[]; minWidth?: string; rows: ReactNode[][] }) { return <div className="overflow-x-auto rounded-[5px] border border-black/10 bg-white"><table className="w-full border-collapse text-left" style={{ minWidth }}><thead className="bg-[#f1f7f2] text-sm text-slate-700"><tr>{headers.map((header) => <th className="px-4 py-3 font-semibold" key={header}>{header}</th>)}</tr></thead><tbody className="divide-y divide-slate-200 text-sm text-slate-800">{rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td className="px-4 py-3.5" key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>; }
 
-function getFaqItems(skilled: number, noExperience: number, oneYear: number, under18: number, proposed: number) {
+function getFaqItems(skilled: number, noExperience: number, oneYear: number, under18: number) {
   return [
     { question: `Hva er minstelønnen i byggebransjen i ${currentYear}?`, answer: `Gjeldende lovpålagt minstelønn er ${formatRate(skilled)} per time for fagarbeidere, ${formatRate(noExperience)} for ufaglærte uten bransjeerfaring, ${formatRate(oneYear)} for ufaglærte med minst ett års erfaring og ${formatRate(under18)} for arbeidstakere under 18 år.` },
     { question: "Hva er minstelønnen for en tømrer, murer eller rørlegger?", answer: `Har du fag- eller svennebrev i det aktuelle faget og arbeidet omfattes av forskriften, er minstesatsen ${formatRate(skilled)} per time. Uten fagbrev gjelder en av ufaglærtsatsene.` },
@@ -259,7 +261,7 @@ function getFaqItems(skilled: number, noExperience: number, oneYear: number, und
     { question: "Hva får man i overtid i byggebransjen?", answer: "Arbeidsmiljøloven krever minst 40 prosent tillegg av den avtalte ordinære lønnen. Tariffavtale eller arbeidsavtale kan gi bedre vilkår." },
     { question: "Har byggarbeidere krav på kveld- eller helgetillegg?", answer: "Det finnes ikke egne allmenngjorte kveld-, natt- eller helgetillegg i byggeforskriften. Slike tillegg kan følge av tariffavtale, arbeidsavtale eller lokale avtaler." },
     { question: "Må arbeidsgiver betale arbeidstøy og vernesko?", answer: "Ja. For arbeid som omfattes av forskriften, skal arbeidsgiver holde nødvendig arbeidstøy og vernefottøy tilpasset årstid og arbeidsplass." },
-    { question: "Er 276,48 kroner den nye lovpålagte minstelønnen?", answer: `Nei. ${formatRate(proposed)} er tariffsatsen fra 1. april 2026 og satsen Tariffnemnda har foreslått allmenngjort. Forslaget er fortsatt under behandling. Gjeldende lovpålagt fagarbeidersats er ${formatRate(skilled)}.` },
+    { question: "Er 276,48 kroner den nye lovpålagte minstelønnen?", answer: `Ja. Fra 6. november 2026 er ${formatRate(skilled)} den allmenngjorte fagarbeidersatsen. Tariffavtalen kan gi ytterligere rettigheter.` },
   ];
 }
 

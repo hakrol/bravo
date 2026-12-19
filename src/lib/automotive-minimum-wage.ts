@@ -12,12 +12,19 @@ export const automotiveCategories = [
   { key: "helperOneYear", label: "Hjelpearbeider 18+, etter ett års praksis" },
 ] as const;
 
-export const automotiveMinimumWage = {
-  effectiveFrom: "2026-06-15", effectiveTo: null,
+export const automotiveMinimumWageHistory = [{
+  effectiveFrom: "2026-06-15", effectiveTo: "2026-11-05",
   newlyQualifiedSkilled: 223.5, skilledOneYear: 237,
   helper18Plus: 208, helperOneYear: 212,
-  status: "active", regulationId: "FOR-2026-04-13-592", verifiedAt: "2026-10-04",
-} as const;
+  status: "historical", regulationId: "FOR-2026-04-13-592", verifiedAt: "2026-12-13",
+}, {
+  effectiveFrom: "2026-11-06", effectiveTo: null,
+  newlyQualifiedSkilled: 249, skilledOneYear: 257,
+  helper18Plus: 223.5, helperOneYear: 228,
+  status: "active", regulationId: "Tariffnemnda 22.10.2026 – biloverenskomsten", verifiedAt: "2026-12-13",
+}] as const;
+
+export const automotiveMinimumWage = automotiveMinimumWageHistory[1];
 
 export const automotiveMinimumWageProposal = {
   effectiveFrom: null, newlyQualifiedSkilled: 249, skilledOneYear: 257,
@@ -41,7 +48,7 @@ export const biloverenskomstenTariffHistory: AutomotiveTariffPoint[] = [
 ];
 
 export const automotiveSources = {
-  regulation: "https://lovdata.no/dokument/SF/forskrift/2026-04-13-592",
+  regulation: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-biloverenskomsten2/",
   rates: "https://www.arbeidstilsynet.no/lonn-og-ansettelse/lonn/minstelonn/",
   proposal: "https://www.tariffnemnda.no/horinger/Bilpleie-biloverenskomsten/",
   tariff: "https://www.fellesforbundet.no/lonn-og-tariff/lonnsoppgjorene/hovedoppgjoret-2026/uravstemming/biloverenskomsten/",

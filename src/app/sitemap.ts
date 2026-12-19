@@ -11,6 +11,12 @@ import { getOccupationDetailViewModelIndex } from "@/lib/occupation-detail-view-
 import { getAbsoluteUrl } from "@/lib/site-config";
 
 const staticRoutes = [
+  {
+    path: "/minstelonn-kalkulator",
+    filePath: "src/app/minstelonn-kalkulator/page.tsx",
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  },
   { path: "/", filePath: "src/app/page.tsx", priority: 1, changeFrequency: "weekly" as const },
   {
     path: "/reallonn-norge",

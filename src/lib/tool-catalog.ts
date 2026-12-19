@@ -1,5 +1,11 @@
 export const calculators = [
   {
+    href: "/minstelonn-kalkulator",
+    label: "Minstelønnskalkulator",
+    description:
+      "Finn lovfestet minstesats i ti bransjer etter alder, fagbrev og erfaring, og sammenlign med din egen timelønn.",
+  },
+  {
     href: "/vernepleier-lonn-kalkulator",
     label: "Lønnskalkulator for vernepleiere",
     description:

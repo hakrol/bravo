@@ -1,3 +1,4 @@
+import { MinimumWageCalculatorLink } from "@/components/minimum-wage-calculator-link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,8 +69,8 @@ export default function MinstelonnRestaurantPage() {
   const currentRate = getRestaurantMinimumWageForDate(today);
   if (!currentRate) throw new Error(`Fant ingen minstelønnssats som gjelder ${today}.`);
   if (currentRate.singleRoomDeduction === null || currentRate.doubleRoomDeduction === null) throw new Error("Gjeldende trekk for innkvartering mangler.");
-  const proposedRate = restaurantMinimumWageRates.find((rate) => rate.status === "proposed");
-  if (!proposedRate) throw new Error("Fant ikke foreslåtte 2026-satser.");
+  const decisionRate = restaurantMinimumWageRates.find((rate) => rate.status === "active");
+  if (!decisionRate) throw new Error("Fant ikke vedtatte 2026-satser.");
 
   const firstRate = restaurantImplementedMinimumWageRates[0];
   const previousRate = restaurantImplementedMinimumWageRates.at(-2);
@@ -82,7 +83,7 @@ export default function MinstelonnRestaurantPage() {
     { label: "Siden starten", period: `2018–${latestRateYear}`, previous: firstRate.adultRate },
   ].map((item) => ({ ...item, amount: currentRate.adultRate - item.previous, percent: ((currentRate.adultRate / item.previous) - 1) * 100 }));
 
-  const faqItems = getFaqItems(currentRate.adultRate, currentRate.under17Rate, currentRate.age17Rate, currentRate.age18Rate, proposedRate.adultRate);
+  const faqItems = getFaqItems(currentRate.adultRate, currentRate.under17Rate, currentRate.age17Rate, currentRate.age18Rate, decisionRate.adultRate);
   const structuredData = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Hjem", item: getAbsoluteUrl("/") }, { "@type": "ListItem", position: 2, name: "Minstelønn", item: getAbsoluteUrl("/minstelonn") }, { "@type": "ListItem", position: 3, name: "Minstelønn i restaurant", item: getAbsoluteUrl(pagePath) }] },
     { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: getAbsoluteUrl(pagePath), inLanguage: "nb-NO", dateModified: currentRate.verifiedAt },
@@ -102,6 +103,7 @@ export default function MinstelonnRestaurantPage() {
       <div className="relative mx-auto max-w-7xl">
         <StickyLeftAdRail />
         <ArticleBreadcrumbs href="/minstelonn" section="Minstelønn" title="Restaurant" />
+        <MinimumWageCalculatorLink />
 
         <div className="relative mx-auto mt-7 max-w-[1080px] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_40%,#ffffff_0%,#fbfdfb_50%,#f1f7f2_100%)] px-5 pb-8 pt-8 sm:px-10 lg:min-h-[410px] lg:px-[250px] lg:pb-10">
           <div aria-hidden="true" className="absolute -left-24 top-8 hidden size-72 rotate-[28deg] rounded-[44%] bg-[#dfeee3]/75 lg:block" />
@@ -136,8 +138,8 @@ export default function MinstelonnRestaurantPage() {
 
         <div className="mx-auto mt-6 max-w-[900px] rounded-[11px] border border-amber-700/25 bg-amber-50 px-5 py-5 sm:px-7">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-800">Viktig status i 2026</p>
-          <h2 className="mt-2 text-xl font-semibold text-slate-950">{formatRate(proposedRate.adultRate)} er foreslått – ikke gjeldende lovpålagt sats</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700">Tariffnemnda vurderer en ny allmenngjøringsforskrift, men saken står fortsatt som <strong>{restaurantAllmenngjoringStatus2026.status}</strong>. Inntil et nytt vedtak trer i kraft, er voksensatsen {formatRate(currentRate.adultRate)}.</p>
+          <h2 className="mt-2 text-xl font-semibold text-slate-950">{formatRate(decisionRate.adultRate)} er gjeldende lovpålagt voksensats</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Den nye allmenngjøringsforskriften er <strong>{restaurantAllmenngjoringStatus2026.status}</strong>. Fra 6. november 2026 er voksensatsen {formatRate(currentRate.adultRate)}.</p>
           <SourceLine href={restaurantAllmenngjoringStatus2026.sourceUrl} label="Tariffnemnda – overnatting, servering og catering" />
         </div>
 
@@ -154,7 +156,7 @@ export default function MinstelonnRestaurantPage() {
           <Section id="satser" title="Minstelønn i restaurant etter alder">
             <p>Den lovpålagte satsen bestemmes av alder og praksis – ikke av om du er servitør, kokk eller bartender. Satsene gjelder arbeid som omfattes av forskriften for overnatting, servering og catering.</p>
             <div className="overflow-x-auto rounded-[5px] border border-black/10 bg-white"><table className="w-full min-w-[620px] border-collapse text-left"><thead className="bg-[#f1f7f2] text-sm text-slate-700"><tr><th className="px-5 py-3 font-semibold">Alder og praksis</th><th className="px-5 py-3 font-semibold">Minstelønn per time</th><th className="px-5 py-3 font-semibold">Gjelder fra</th></tr></thead><tbody className="divide-y divide-slate-200 text-sm text-slate-800">{ageRates.map((item) => <tr key={item.label}><td className="px-5 py-4"><strong className="block text-slate-950">{item.label}</strong><span className="mt-1 block text-xs text-slate-500">{item.note}</span></td><td className="px-5 py-4 text-lg font-bold tabular-nums text-[#15533d]">{formatRate(item.rate)}</td><td className="px-5 py-4">{formatDate(currentRate.effectiveFrom)}</td></tr>)}</tbody></table></div>
-            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§3`} label="Lovdata, § 3" />
+            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§3`} label="Arbeidstilsynet, § 3" />
           </Section>
 
           <Section id="praksis" title="Hvordan fungerer fire måneders praksis?">
@@ -167,12 +169,12 @@ export default function MinstelonnRestaurantPage() {
           <Section id="hvem-gjelder-det-for" title="Hvilke jobber omfattes?">
             <p>Forskriften gjelder ansatte i overnattings-, serverings- og cateringvirksomheter og lignende virksomheter på land. Det er virksomheten og arbeidet som avgjør – ikke stillingstittelen alene.</p>
             <div className="grid gap-4 md:grid-cols-2"><InfoCard title="Normalt omfattet">Servitører, restaurantmedarbeidere, bartendere, kokker og andre ansatte i restauranter, hoteller og cateringvirksomheter omfattes normalt når arbeidet faller innenfor virkeområdet.</InfoCard><InfoCard title="Kafé og grensetilfeller">En kafé som driver serveringsvirksomhet omfattes normalt. Rene bakeriutsalg, kiosker, bensinstasjoner og kantiner i andre virksomheter kan kreve en konkret vurdering.</InfoCard><InfoCard title="Kokk med fagbrev">Fagbrev gir ikke i seg selv en høyere lovpålagt sats. En tariffavtale kan derimot gi kokker egne satser etter fagbrev og praksis.</InfoCard><InfoCard title="Unntak">Lærlinger, personer på arbeidsmarkedstiltak og enkelte ansatte under Landforpleiningsavtalen eller FLT/LO-området er unntatt.</InfoCard></div>
-            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§2`} label="Lovdata, § 2" />
+            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§2`} label="Arbeidstilsynet, § 2" />
           </Section>
 
           <Section id="tariff" title="Lovpålagt minstelønn eller Riksavtalen?">
             <p>Lovpålagt minstelønn er gulvet for alle som omfattes av forskriften. Riksavtalen gjelder bare der arbeidsforholdet er bundet av tariffavtalen, og kan gi høyere og mer detaljerte satser.</p>
-            <div className="grid gap-4 md:grid-cols-2"><ComparisonCard eyebrow="Gjeldende lovkrav" rate={currentRate.adultRate} title="Allmenngjort voksensats">Gjelder fra {formatDate(currentRate.effectiveFrom)} for arbeidstakere over 20 år eller etter fire måneders praksis over 18 år.</ComparisonCard><ComparisonCard eyebrow="Riksavtalen fra 1. juni 2026" rate={restaurantTariff2026.otherUnskilledStartingRate} title="Øvrig ansatt uten fagbrev">Dette er en tariffsats, og samtidig satsen som er foreslått allmenngjort. Den er ikke dagens lovpålagte sats.</ComparisonCard></div>
+            <div className="grid gap-4 md:grid-cols-2"><ComparisonCard eyebrow="Gjeldende lovkrav" rate={currentRate.adultRate} title="Allmenngjort voksensats">Gjelder fra {formatDate(currentRate.effectiveFrom)} for arbeidstakere over 20 år eller etter fire måneders praksis over 18 år.</ComparisonCard><ComparisonCard eyebrow="Riksavtalen fra 1. juni 2026" rate={restaurantTariff2026.otherUnskilledStartingRate} title="Øvrig ansatt uten fagbrev">Dette er en tariffsats som også er allmenngjort fra 6. november 2026. Øvrige tariffvilkår gjelder når avtalen omfatter arbeidsforholdet.</ComparisonCard></div>
             <div className="overflow-x-auto rounded-[5px] border border-black/10 bg-white"><table className="w-full min-w-[650px] border-collapse text-left"><thead className="bg-slate-50 text-sm text-slate-700"><tr><th className="px-5 py-3">Riksavtalen, begynnersats</th><th className="px-5 py-3">37,5 t/uke</th><th className="px-5 py-3">Status</th></tr></thead><tbody className="divide-y divide-slate-200 text-sm"><TariffRow label="Øvrig ansatt uten fagbrev" rate={restaurantTariff2026.otherUnskilledStartingRate} /><TariffRow label="Øvrig ansatt med fagbrev" rate={restaurantTariff2026.otherSkilledStartingRate} /><TariffRow label="Kokk uten fagbrev" rate={restaurantTariff2026.cookUnskilledStartingRate} /><TariffRow label="Kokk med fagbrev" rate={restaurantTariff2026.cookSkilledStartingRate} /></tbody></table></div>
             <p>Riksavtalen har også ansiennitetstrinn og egne garantibestemmelser for prosentlønnede servitører. Tabellen er derfor ikke en fullstendig tarifftabell for alle arbeidssituasjoner.</p>
             <SourceLine href={restaurantTariff2026.sourceUrl} label="Fellesforbundet – Riksavtalen" />
@@ -202,7 +204,7 @@ export default function MinstelonnRestaurantPage() {
           <Section id="innkvartering" title="Trekk i lønn for innkvartering">
             <p>Når arbeidstakeren bor i et enkelt, innredet rom i samme bygning som virksomheten drives i, setter forskriften grenser for hvor mye arbeidsgiver kan trekke fra bruttolønnen.</p>
             <div className="grid gap-4 sm:grid-cols-2"><ComparisonCard eyebrow="Maksimalt trekk per måned" rate={currentRate.singleRoomDeduction} title="Enkeltrom">Gjelder typisk et enkelt hotellrom i samme bygning som arbeidsplassen.</ComparisonCard><ComparisonCard eyebrow="Maksimalt trekk per måned" rate={currentRate.doubleRoomDeduction} title="Dobbeltrom">For en mer selvstendig boenhet med kokemuligheter avtales husleien separat.</ComparisonCard></div>
-            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§4`} label="Lovdata, § 4" />
+            <SourceLine href={`${restaurantMinimumWageRules.regulationUrl}#§4`} label="Arbeidstilsynet, § 4" />
           </Section>
 
           <Section id="laerlinger" title="Minstelønn for lærlinger i restaurantfag">
@@ -241,15 +243,15 @@ function MiniRate({ label, rate }: { label: string; rate: number }) { return <ar
 function TariffRow({ label, rate }: { label: string; rate: number }) { return <tr><td className="px-5 py-4 font-medium text-slate-950">{label}</td><td className="px-5 py-4 text-lg font-bold tabular-nums text-[#15533d]">{formatRate(rate)}</td><td className="px-5 py-4 text-slate-600">Tariff</td></tr>; }
 function SourceLine({ href, label }: { href: string; label: string }) { return <p className="text-xs leading-5 text-slate-500">Kilde: <a className="font-semibold text-[var(--primary)] hover:underline" href={href}>{label} ↗</a></p>; }
 
-function getFaqItems(adult: number, under17: number, age17: number, age18: number, proposed: number) {
+function getFaqItems(adult: number, under17: number, age17: number, age18: number, adopted: number) {
   return [
-    { question: `Hva er minstelønnen i restaurant i ${currentYear}?`, answer: `Den gjeldende lovpålagte voksensatsen er ${formatRate(adult)} per time for arbeidstakere over 20 år eller etter fire måneders praksis opptjent etter fylte 18 år. Satsen gjelder fra 15. juni 2025.` },
+    { question: `Hva er minstelønnen i restaurant i ${currentYear}?`, answer: `Den gjeldende lovpålagte voksensatsen er ${formatRate(adult)} per time for arbeidstakere over 20 år eller etter fire måneders praksis opptjent etter fylte 18 år. Satsen gjelder fra 6. november 2026.` },
     { question: "Hva er minstelønnen for en servitør, kokk eller bartender?", answer: `Den lovpålagte satsen bestemmes av alder og praksis, ikke av om du er servitør, kokk eller bartender. Voksensatsen er ${formatRate(adult)}. Tariffavtalen kan gi ulike og høyere satser etter yrke, fagbrev og ansiennitet.` },
     { question: "Hva er minstelønnen for unge restaurantansatte?", answer: `Satsen er ${formatRate(under17)} inntil 17 år, ${formatRate(age17)} for 17-åringer og ${formatRate(age18)} for 18-åringer før fire måneders praksis er oppfylt.` },
     { question: "Teller deltidsjobb og tilkallingsvakter som praksis?", answer: "Heltid og deltid opptjener praksis på lik linje. For tilkalling er ikke noen enkeltstående vakter over fire kalendermåneder automatisk nok; arbeidsmengden må tilsvare fire måneders praksis." },
     { question: "Har restaurantansatte krav på kveld-, natt- eller søndagstillegg?", answer: "Ikke etter den allmenngjorte minstelønnsforskriften. Slike tillegg kan følge av arbeidsavtale eller tariffavtale, blant annet Riksavtalen." },
     { question: "Kan tips regnes som lønn?", answer: "Tips kan regnes som lønn når arbeidsgiver innberetter den som inntekt og den inngår i grunnlaget for feriepenger, skatt og trygdeytelser. Arbeidsgiver må kunne dokumentere at lovpålagt minstelønn faktisk oppnås." },
-    { question: `Er ${formatRate(proposed)} den nye lovpålagte minstelønnen?`, answer: `Nei. ${formatRate(proposed)} er en tariffsats fra Riksavtalen og en foreslått ny allmenngjort sats. Tariffnemndas sak er fortsatt under behandling, så dagens lovpålagte voksensats er ${formatRate(adult)}.` },
+    { question: `Er ${formatRate(adopted)} den nye lovpålagte minstelønnen?`, answer: `Ja. ${formatRate(adult)} er allmenngjort voksensats fra 6. november 2026, når alders- og praksisvilkårene er oppfylt.` },
     { question: "Gjelder minstelønnen for lærlinger?", answer: "Nei. Lærlinger er unntatt fra den allmenngjorte forskriften. De kan i stedet ha egne tariffbaserte lærlingesatser." },
   ];
 }
