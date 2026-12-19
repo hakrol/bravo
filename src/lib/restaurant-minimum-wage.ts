@@ -19,7 +19,7 @@ export type RestaurantMinimumWageRate = RestaurantMinimumWageRateBase & (
   | { effectiveFrom: null; status: "proposed" }
 );
 
-export const RESTAURANT_MINIMUM_WAGE_VERIFIED_AT = "2026-09-26";
+export const RESTAURANT_MINIMUM_WAGE_VERIFIED_AT = "2026-12-13";
 
 export const restaurantMinimumWageRates: readonly RestaurantMinimumWageRate[] = [
   {
@@ -129,21 +129,21 @@ export const restaurantMinimumWageRates: readonly RestaurantMinimumWageRate[] = 
   },
   {
     effectiveFrom: "2025-06-15",
-    effectiveTo: null,
+    effectiveTo: "2026-11-05",
     under17Rate: 142.58,
     age17Rate: 152.08,
     age18Rate: 166.34,
     adultRate: 204.79,
     singleRoomDeduction: 675.67,
     doubleRoomDeduction: 439.46,
-    status: "active",
+    status: "historical",
     sourceTitle: "Endring i forskrift om delvis allmenngjøring av Riksavtalen",
     sourceUrl: "https://lovdata.no/forskrift/2025-05-28-905",
     regulationId: "FOR-2025-05-28-905",
     verifiedAt: RESTAURANT_MINIMUM_WAGE_VERIFIED_AT,
   },
   {
-    effectiveFrom: null,
+    effectiveFrom: "2026-11-06",
     effectiveTo: null,
     under17Rate: 153.08,
     age17Rate: 162.58,
@@ -151,10 +151,10 @@ export const restaurantMinimumWageRates: readonly RestaurantMinimumWageRate[] = 
     adultRate: 215.29,
     singleRoomDeduction: 699.99,
     doubleRoomDeduction: 455.28,
-    status: "proposed",
-    sourceTitle: "Tariffnemndas utkast til ny forskrift for overnatting, servering og catering",
-    sourceUrl: "https://www.tariffnemnda.no/horinger/overnattings--serverings--og-cateringvirksomheter/",
-    regulationId: "UTKAST-2026-OSC",
+    status: "active",
+    sourceTitle: "Forskrift om delvis allmenngjøring av tariffavtale for overnatting, servering og catering, fastsatt 22. oktober 2026",
+    sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-overnattings--serverings--og-cateringvirksomheter2/",
+    regulationId: "Tariffnemnda 22.10.2026 – overnatting, servering og catering",
     verifiedAt: RESTAURANT_MINIMUM_WAGE_VERIFIED_AT,
   },
 ] as const;
@@ -164,9 +164,10 @@ export const restaurantImplementedMinimumWageRates = restaurantMinimumWageRates.
 );
 
 export const restaurantAllmenngjoringStatus2026 = {
-  status: "under behandling",
+  status: "vedtatt og i kraft",
+  effectiveFrom: "2026-11-06",
   hearingDeadline: "2026-08-20",
-  sourceUrl: "https://www.tariffnemnda.no/horinger/overnattings--serverings--og-cateringvirksomheter/",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-overnattings--serverings--og-cateringvirksomheter2/",
   verifiedAt: RESTAURANT_MINIMUM_WAGE_VERIFIED_AT,
 } as const;
 
@@ -174,7 +175,7 @@ export const restaurantMinimumWageRules = {
   minimumOvertimeSupplement: 0.4,
   practiceMonths: 4,
   practiceStartsAtAge: 18,
-  regulationUrl: "https://lovdata.no/forskrift/2024-10-21-2543",
+  regulationUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-overnattings--serverings--og-cateringvirksomheter2/",
   labourInspectionUrl: "https://www.arbeidstilsynet.no/lonn-og-ansettelse/lonn/minstelonn/",
   workingEnvironmentActUrl: "https://lovdata.no/lov/2005-06-17-62/§10-6",
 } as const;

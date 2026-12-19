@@ -17,7 +17,7 @@ export type ConstructionMinimumWageRate = ConstructionMinimumWageRateBase & (
   | { effectiveFrom: null; status: "proposed" }
 );
 
-export const CONSTRUCTION_MINIMUM_WAGE_VERIFIED_AT = "2026-09-27";
+export const CONSTRUCTION_MINIMUM_WAGE_VERIFIED_AT = "2026-12-13";
 
 export const constructionMinimumWageRates: readonly ConstructionMinimumWageRate[] = [
   rate("2016-09-23", "2017-05-31", 193.6, 174, 181.5, 116.7, "FOR-2016-09-23-1241", "https://www.regjeringen.no/no/dokumenter/forskrift-om-delvis-allmenngjoring-av-fellesoverenskomsten-for-byggfag/id2512548/"),
@@ -30,20 +30,20 @@ export const constructionMinimumWageRates: readonly ConstructionMinimumWageRate[
   rate("2023-06-15", "2024-10-31", 238.3, 214.9, 223.8, 146.5, "FOR-2023-05-26-761", "https://lovdata.no/LTI/forskrift/2023-05-26-761"),
   rate("2024-11-01", "2025-06-14", 250.3, 226.9, 235.8, 153.83, "FOR-2024-10-21-2544", "https://lovdata.no/dokument/SF/forskrift/2024-10-21-2544"),
   {
-    ...rate("2025-06-15", null, 264.32, 239.61, 249, 162.44, "FOR-2025-05-28-960", "https://lovdata.no/dokument/LTI/forskrift/2025-05-28-960"),
-    status: "active",
+    ...rate("2025-06-15", "2026-11-05", 264.32, 239.61, 249, 162.44, "FOR-2025-05-28-960", "https://lovdata.no/dokument/LTI/forskrift/2025-05-28-960"),
+    status: "historical",
   },
   {
-    effectiveFrom: null,
+    effectiveFrom: "2026-11-06",
     effectiveTo: null,
     skilledRate: 276.48,
     unskilledNoExperienceRate: 250.63,
     unskilledOneYearRate: 260.45,
     under18Rate: 169.91,
-    status: "proposed",
-    sourceTitle: "Tariffnemndas utkast til ny forskrift for byggfag",
-    sourceUrl: "https://www.tariffnemnda.no/horinger/byggfag/",
-    regulationId: "UTKAST-2026-BYGGFAG",
+    status: "active",
+    sourceTitle: "Forskrift om delvis allmenngjøring av Fellesoverenskomsten for byggfag, fastsatt 22. oktober 2026",
+    sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-fellesoverenskomsten-for-byggfag/",
+    regulationId: "Tariffnemnda 22.10.2026 – byggfag",
     verifiedAt: CONSTRUCTION_MINIMUM_WAGE_VERIFIED_AT,
   },
 ] as const;
@@ -53,16 +53,17 @@ export const constructionImplementedMinimumWageRates = constructionMinimumWageRa
 );
 
 export const constructionAllmenngjoringStatus2026 = {
-  status: "under behandling",
+  status: "vedtatt og i kraft",
+  effectiveFrom: "2026-11-06",
   hearingDeadline: "2026-08-20",
   targetEffectiveBy: "2026-10-31",
-  sourceUrl: "https://www.tariffnemnda.no/horinger/byggfag/",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-fellesoverenskomsten-for-byggfag/",
   verifiedAt: CONSTRUCTION_MINIMUM_WAGE_VERIFIED_AT,
 } as const;
 
 export const constructionMinimumWageRules = {
   minimumOvertimeSupplement: 0.4,
-  regulationUrl: "https://lovdata.no/dokument/SF/forskrift/2024-10-21-2544",
+  regulationUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-fellesoverenskomsten-for-byggfag/",
   labourInspectionUrl: "https://www.arbeidstilsynet.no/lonn-og-ansettelse/lonn/minstelonn/",
   workingEnvironmentActUrl: "https://lovdata.no/lov/2005-06-17-62/§10-6",
 } as const;

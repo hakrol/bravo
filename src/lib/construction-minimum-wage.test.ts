@@ -13,7 +13,13 @@ test("velger riktig sats rundt endringen i 2025", () => {
 
 test("foreslått sats kan aldri bli gjeldende sats", () => {
   assert.equal(getConstructionMinimumWageForDate("2026-09-27")?.skilledRate, 264.32);
-  assert.equal(constructionMinimumWageRates.at(-1)?.status, "proposed");
+  const proposal = { ...constructionMinimumWageRates.at(-1)!, effectiveFrom: null, status: "proposed" as const, skilledRate: 999 };
+  assert.equal(getConstructionMinimumWageForDate("2026-12-13", [...constructionMinimumWageRates, proposal])?.skilledRate, 276.48);
+});
+
+test("bevarer satsen før novembervedtaket og velger ny sats ved ikrafttredelse", () => {
+  assert.equal(getConstructionMinimumWageForDate("2026-11-05")?.skilledRate, 264.32);
+  assert.equal(getConstructionMinimumWageForDate("2026-11-06")?.skilledRate, 276.48);
 });
 
 test("bevarer den åtte dager lange perioden i 2017", () => {

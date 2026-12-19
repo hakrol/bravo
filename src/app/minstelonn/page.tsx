@@ -1,3 +1,4 @@
+import { MinimumWageCalculatorLink } from "@/components/minimum-wage-calculator-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RentesjekkAd } from "@/components/rentesjekk-ad";
@@ -204,6 +205,7 @@ export default function MinimumWageOverviewPage() {
           <p className="mx-auto max-w-3xl text-lg leading-8 text-[var(--muted)]">Finn gjeldende satser, tillegg og regler for bransjer med lovpålagt minstelønn, og se tariffbaserte satser der tariffavtalen avgjør.</p>
         </section>
 
+        <MinimumWageCalculatorLink />
         <section className="fade-up-delay grid gap-7">
           <div className="grid gap-2">
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-4xl">Velg bransje</h2>

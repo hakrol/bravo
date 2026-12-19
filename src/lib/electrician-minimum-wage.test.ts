@@ -39,8 +39,14 @@ test("beregner prosentvis endring fra forrige sats", () => {
 
   const change = calculateRateChange(current, previous);
   assert.ok(change);
-  assert.equal(Number(change.amount.toFixed(2)), 12.66);
-  assert.equal(Number(change.percent.toFixed(1)), 4.9);
+  assert.equal(Number(change.amount.toFixed(2)), 12.5);
+  assert.equal(Number(change.percent.toFixed(1)), 4.6);
+});
+
+test("velger nye elektrosatser først fra 6. november 2026", () => {
+  assert.equal(getElectricianMinimumWageForDate("2026-11-05")?.skilledRate, 270.45);
+  assert.equal(getElectricianMinimumWageForDate("2026-11-06")?.skilledRate, 282.95);
+  assert.equal(getElectricianMinimumWageForDate("2026-11-06")?.otherRate, 254.27);
 });
 
 test("avviser et overlappende datasett", () => {

@@ -16,7 +16,7 @@ export type CleaningMinimumWageRate = CleaningMinimumWageRateBase & (
   | { effectiveFrom: null; status: "proposed" }
 );
 
-export const CLEANING_MINIMUM_WAGE_VERIFIED_AT = "2026-09-20";
+export const CLEANING_MINIMUM_WAGE_VERIFIED_AT = "2026-12-13";
 
 export const cleaningMinimumWageRates: readonly CleaningMinimumWageRate[] = [
   {
@@ -117,26 +117,26 @@ export const cleaningMinimumWageRates: readonly CleaningMinimumWageRate[] = [
   },
   {
     effectiveFrom: "2025-06-15",
-    effectiveTo: null,
+    effectiveTo: "2026-11-05",
     adultRate: 236.54,
     under18Rate: 185.55,
     nightSupplement: 29,
-    status: "active",
+    status: "historical",
     sourceTitle: "Endring i forskrift om delvis allmenngjøring for renholdsbedrifter",
     sourceUrl: "https://lovdata.no/LTI/forskrift/2025-05-28-957",
     regulationId: "FOR-2025-05-28-957",
     verifiedAt: CLEANING_MINIMUM_WAGE_VERIFIED_AT,
   },
   {
-    effectiveFrom: null,
+    effectiveFrom: "2026-11-06",
     effectiveTo: null,
     adultRate: 247.29,
     under18Rate: 196.05,
     nightSupplement: 29,
-    status: "proposed",
-    sourceTitle: "Tariffnemndas utkast til ny forskrift for renholdsbedrifter",
-    sourceUrl: "https://www.tariffnemnda.no/horinger/renhold/",
-    regulationId: "UTKAST-2026-30",
+    status: "active",
+    sourceTitle: "Forskrift om delvis allmenngjøring av tariffavtale for renholdsbedrifter, fastsatt 22. oktober 2026",
+    sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-renholdsbedrifter2/",
+    regulationId: "Tariffnemnda 22.10.2026 – renhold",
     verifiedAt: CLEANING_MINIMUM_WAGE_VERIFIED_AT,
   },
 ] as const;
@@ -146,12 +146,13 @@ export const cleaningImplementedMinimumWageRates = cleaningMinimumWageRates.filt
 );
 
 export const cleaningAllmenngjoringStatus2026 = {
-  status: "under behandling",
+  status: "vedtatt og i kraft",
+  effectiveFrom: "2026-11-06",
   hearingDeadline: "2026-08-20",
   proposedAdultRate: 247.29,
   proposedUnder18Rate: 196.05,
   proposedNightSupplement: 29,
-  sourceUrl: "https://www.tariffnemnda.no/horinger/renhold/",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-renholdsbedrifter2/",
   verifiedAt: CLEANING_MINIMUM_WAGE_VERIFIED_AT,
 } as const;
 
@@ -159,7 +160,7 @@ export const cleaningMinimumWageRules = {
   nightFrom: "21:00",
   nightTo: "06:00",
   minimumOvertimeSupplement: 0.4,
-  sourceUrl: "https://lovdata.no/forskrift/2024-10-21-2545",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-tariffavtale-for-renholdsbedrifter2/",
   labourInspectionUrl: "https://www.arbeidstilsynet.no/lonn-og-ansettelse/lonn/minstelonn/",
 } as const;
 

@@ -15,7 +15,7 @@ export type ElectricianMinimumWageRate = {
   comment?: string;
 };
 
-export const ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT = "2026-09-19";
+export const ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT = "2026-12-13";
 
 export const electricianMinimumWageRates: readonly ElectricianMinimumWageRate[] = [
   {
@@ -141,7 +141,7 @@ export const electricianMinimumWageRates: readonly ElectricianMinimumWageRate[] 
   },
   {
     effectiveFrom: "2025-06-15",
-    effectiveTo: null,
+    effectiveTo: "2026-11-05",
     skilledRate: 270.45,
     otherRate: 241.77,
     sourceTitle:
@@ -149,6 +149,17 @@ export const electricianMinimumWageRates: readonly ElectricianMinimumWageRate[] 
     sourceUrl: "https://lovdata.no/forskrift/2025-05-28-958",
     sourceType: "endringsforskrift",
     regulationId: "FOR-2025-05-28-958",
+    verifiedAt: ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT,
+  },
+  {
+    effectiveFrom: "2026-11-06",
+    effectiveTo: null,
+    skilledRate: 282.95,
+    otherRate: 254.27,
+    sourceTitle: "Forskrift om delvis allmenngjøring av Landsoverenskomsten for elektrofagene, fastsatt 22. oktober 2026",
+    sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-landsoverenskomsten-for-elektrofagene2/",
+    sourceType: "forskrift",
+    regulationId: "Tariffnemnda 22.10.2026 – elektrofagene",
     verifiedAt: ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT,
   },
 ] as const;
@@ -168,7 +179,7 @@ export const electricianMinimumWageRules = {
     ordinary: 0.5,
     nightSundayHoliday: 1,
   },
-  sourceUrl: "https://lovdata.no/forskrift/2024-10-21-2536",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-landsoverenskomsten-for-elektrofagene2/",
   verifiedAt: ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT,
 } as const;
 
@@ -183,11 +194,12 @@ export const electricianTariff2026 = {
 } as const;
 
 export const electricianAllmenngjoringStatus2026 = {
-  status: "under behandling",
+  status: "vedtatt og i kraft",
+  effectiveFrom: "2026-11-06",
   proposedSkilledRate: 282.95,
   proposedOtherRate: 254.27,
   hearingDeadline: "2026-08-20",
-  sourceUrl: "https://www.tariffnemnda.no/horinger/elektrofagene2/",
+  sourceUrl: "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-delvis-allmenngjoring-av-landsoverenskomsten-for-elektrofagene2/",
   verifiedAt: ELECTRICIAN_MINIMUM_WAGE_VERIFIED_AT,
 } as const;
 

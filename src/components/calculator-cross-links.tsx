@@ -2,6 +2,7 @@ import Link from "next/link";
 import { otherTools } from "@/lib/tool-catalog";
 
 const calculatorLinks = [
+  { href: "/minstelonn-kalkulator", label: "Minstelønn" },
   { href: "/lonnskalkulator", label: "Lønnskalkulator" },
   { href: "/laerer-lonn-kalkulator", label: "Lærerlønn" },
   { href: "/sykepleier-lonn-kalkulator", label: "Sykepleierlønn" },

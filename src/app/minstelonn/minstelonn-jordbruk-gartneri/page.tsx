@@ -1,3 +1,4 @@
+import { MinimumWageCalculatorLink } from "@/components/minimum-wage-calculator-link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -50,6 +51,7 @@ export default function MinstelonnJordbrukGartneriPage() {
     <div className="relative mx-auto max-w-7xl">
       <StickyLeftAdRail />
       <ArticleBreadcrumbs href="/minstelonn" section="Minstelønn" title="Jordbruk og gartneri" />
+        <MinimumWageCalculatorLink />
 
       <div className="relative mx-auto mt-7 max-w-[1080px] overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_70%_25%,#f3ead4_0%,#fbfdf9_38%,#e8f3e9_100%)] px-5 pb-8 pt-8 sm:px-10 lg:min-h-[410px] lg:px-[250px] lg:pb-10 lg:pt-10">
         <div aria-hidden="true" className="absolute -left-20 bottom-[-95px] size-72 rounded-full bg-[#b9d6ae]/50" /><div aria-hidden="true" className="absolute -right-12 top-4 size-56 rounded-[45%] bg-[#e4cf91]/35" />
