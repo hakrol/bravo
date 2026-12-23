@@ -5,6 +5,7 @@ export const quarterlyRealWageTitle = "Interaktiv reallønn - stolpe per kvartal
 export const quarterlyRealWageSalaryLabels = {
   GjMdTotal: "Gjennomsnittlig månedslønn",
   MedianAvtMndLonn: "Median avtalt månedslønn",
+  MedianMndLonn: "Median månedslønn",
 } as const;
 export type QuarterlyRealWageSalaryMeasure = keyof typeof quarterlyRealWageSalaryLabels;
 export type QuarterlyRealWageLevel = { periodCode: string; salary: number | null; cpi: number | null };

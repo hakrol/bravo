@@ -299,8 +299,13 @@ export const getOccupationRankingData = cache(async (): Promise<OccupationRankin
 export async function getOccupationHeroRankings(
   occupationCode: string,
 ): Promise<OccupationHeroRankings> {
-  const rankings = await getOccupationRankingData();
+  return selectOccupationHeroRankings(await getOccupationRankingData(), occupationCode);
+}
 
+export function selectOccupationHeroRankings(
+  rankings: OccupationRankingData,
+  occupationCode: string,
+): OccupationHeroRankings {
   return {
     salaryRank: rankings.salaryRows.find((row) => row.occupationCode === occupationCode)?.rank,
     salaryGrowthRank: rankings.growthRows.find((row) => row.occupationCode === occupationCode)?.rank,

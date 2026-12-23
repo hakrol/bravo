@@ -1,0 +1,9 @@
+.number {
+  --number-flow-mask-height: .12em;
+  display: inline-block;
+  line-height: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
+  /* La rullemasken få plass uten å flytte tekstens opprinnelige grunnlinje. */
+  margin-block: calc(-2 * round(nearest, calc(var(--number-flow-mask-height) / 2), 1px));
+}

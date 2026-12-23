@@ -1,4 +1,5 @@
 const RENTESJEKK_ALLOWED_EXACT_PATHS = new Set([
+  "/flygere-lonn-test-design1",
   "/blogg",
   "/nyheter",
   "/forklarer",
@@ -40,6 +41,7 @@ const RENTESJEKK_ALLOWED_EXACT_PATHS = new Set([
 ]);
 
 const RENTESJEKK_ALLOWED_DYNAMIC_PATHS = [
+  /^\/yrke-test-design1\/[^/]+$/,
   /^\/blogg\/kategori\/[^/]+$/,
   /^\/nyheter\/[^/]+$/,
   /^\/yrkesgrupper\/[^/]+$/,

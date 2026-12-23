@@ -1,0 +1,10 @@
+.slot { padding: 24px 20px; background: #fff; }
+.bookbeat { max-width: 300px; margin-inline: auto; color: #566860; text-align: center; font-size: 12px; line-height: 1.5; }
+.bookbeat a { display: block; margin-top: 6px; }
+.bookbeat img { display: block; width: 100%; height: auto; }
+.bookbeat a:focus-visible { outline: 2px solid var(--dark-green); outline-offset: 4px; }
+@media (min-width: 720px) {
+  .slot { padding: 32px 40px; }
+  .bookbeat { max-width: 980px; }
+}
+@media print { .slot { display: none; } }

@@ -1,6 +1,12 @@
 ﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { OccupationDetailPage as OccupationDetailPageView } from "@/components/occupation-detail-page";
+import { connection } from "next/server";
+import { ProfessionDesignView } from "@/components/profession-design/profession-design-view";
+import { getAnnualSalaryPoints } from "@/lib/profession-design";
+import { getProfessionDesignContent } from "@/lib/profession-design-content";
+import { getProfessionDesignData } from "@/lib/profession-design-data";
+import { professionMinimumWageIndustries } from "@/lib/profession-design-minimum-wage";
+import { buildSectorSalaryData } from "@/lib/profession-design-sector-salary";
 import {
   formatOccupationDisplayLabel,
 } from "@/lib/occupation-detail-pages";
@@ -13,8 +19,6 @@ import {
 import { getAbsoluteUrl, siteConfig } from "@/lib/site-config";
 
 export const revalidate = 2592000;
-export const dynamic = "force-static";
-export const dynamicParams = false;
 
 type OccupationDetailPageProps = {
   params: Promise<{
@@ -78,6 +82,14 @@ export default async function OccupationDetailPage({
     notFound();
   }
 
+  const { occupationCode, label, slug: canonicalSlug } = detail.detailPage;
+  // Bare yrker med datostyrte satser må vente på en forespørsel før valg av Oslo-dato.
+  if (professionMinimumWageIndustries[occupationCode]) await connection();
+  const [data, relatedContent] = await Promise.all([
+    getProfessionDesignData(slug),
+    getProfessionDesignContent(canonicalSlug),
+  ]);
+  if (!data) notFound();
   const structuredData = buildOccupationStructuredData(detail);
 
   return (
@@ -88,7 +100,8 @@ export default async function OccupationDetailPage({
         }}
         type="application/ld+json"
       />
-      <OccupationDetailPageView detail={detail} />
+      <ProfessionDesignView data={data} relatedContent={relatedContent}
+        analytics={{ occupationCode, occupationLabel: label, occupationSlug: canonicalSlug }} />
     </>
   );
 }
@@ -96,8 +109,10 @@ export default async function OccupationDetailPage({
 function buildOccupationSeo(detail: OccupationDetailViewModel) {
   const searchName = formatOccupationDisplayLabel(detail.detailPage.label);
   const distribution = detail.data.distribution;
-  const dataYear = distribution?.periodLabel ?? getLatestSalaryPeriod(detail);
-  const medianMonthlySalary = distribution?.total?.median;
+  const points = getAnnualSalaryPoints(detail.data.medianBasicSalarySeries);
+  const latest = points.at(-1);
+  const dataYear = latest?.year.toString();
+  const medianMonthlySalary = latest?.value;
   const formattedSalary = isFiniteNumber(medianMonthlySalary)
     ? medianMonthlySalary.toLocaleString("nb-NO", { maximumFractionDigits: 0 })
     : null;
@@ -114,6 +129,9 @@ function buildOccupationSeo(detail: OccupationDetailViewModel) {
     dataYear,
     formattedSalary,
     searchName,
+    hasGenderGap: isFiniteNumber(distribution?.women?.median) && isFiniteNumber(distribution?.men?.median),
+    hasSectors: !!buildSectorSalaryData(detail.data.sectorSalarySeries),
+    hasHistory: points.length > 1,
   });
 
   return {
@@ -130,22 +148,33 @@ function buildSeoDescription({
   dataYear,
   formattedSalary,
   searchName,
+  hasGenderGap,
+  hasSectors,
+  hasHistory,
 }: {
   dataYear?: string;
   formattedSalary: string | null;
   searchName: string;
+  hasGenderGap: boolean;
+  hasSectors: boolean;
+  hasHistory: boolean;
 }) {
   const normalizedName = searchName.toLowerCase();
 
   if (formattedSalary && dataYear) {
-    const fullDescription = `Medianlønn for ${normalizedName} er ${formattedSalary} kr per måned i ${dataYear}. Se årslønn, timelønn, kvinner og menn, sektor og lønnsutvikling fra SSB.`;
+    const topics = ["årslønn", "timelønn"];
+    if (hasGenderGap) topics.push("kjønnsforskjeller");
+    if (hasSectors) topics.push("lønn etter sektor");
+    if (hasHistory) topics.push("lønnsutvikling");
+    const summary = new Intl.ListFormat("nb-NO").format(topics);
+    const fullDescription = `Medianlønn for ${normalizedName} i ${dataYear} var ${formattedSalary} kr per måned. Se ${summary} fra SSB.`;
 
     return fullDescription.length <= 160
       ? fullDescription
-      : `${searchName}: medianlønn ${formattedSalary} kr/mnd i ${dataYear}. Se årslønn, timelønn, sektor og utvikling fra SSB.`;
+      : `${searchName}: medianlønn ${formattedSalary} kr/mnd i ${dataYear}. Se årslønn og timelønn basert på tall fra SSB.`;
   }
 
-  return `${searchName} lønn ${dataYear ?? "med siste SSB-tall"}. Se årslønn, timelønn, kvinner og menn, sektor og lønnsutvikling.`;
+  return `Se tilgjengelig statistikk fra SSB for ${normalizedName} og hvilke lønnstall som finnes for yrket.`;
 }
 
 function buildOccupationStructuredData(detail: OccupationDetailViewModel) {
@@ -157,16 +186,16 @@ function buildOccupationStructuredData(detail: OccupationDetailViewModel) {
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
   const distribution = detail.data.distribution;
   const variables = [
-    isFiniteNumber(distribution?.total?.median)
+    isFiniteNumber(seo.medianMonthlySalary)
       ? {
           "@type": "PropertyValue",
           name: "Median månedslønn",
-          value: distribution.total.median,
+          value: seo.medianMonthlySalary,
           unitCode: "NOK",
           unitText: "kroner per måned",
         }
       : null,
-    isFiniteNumber(distribution?.total?.average)
+    distribution?.periodLabel === seo.dataYear && isFiniteNumber(distribution?.total?.average)
       ? {
           "@type": "PropertyValue",
           name: "Gjennomsnittlig månedslønn",
@@ -246,11 +275,6 @@ function buildOccupationStructuredData(detail: OccupationDetailViewModel) {
       },
     ],
   };
-}
-
-function getLatestSalaryPeriod(detail: OccupationDetailViewModel) {
-  const points = detail.data.medianBasicSalarySeries.points;
-  return points[points.length - 1]?.periodLabel;
 }
 
 function isFiniteNumber(value?: number | null): value is number {

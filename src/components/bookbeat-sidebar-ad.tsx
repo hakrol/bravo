@@ -7,6 +7,8 @@ import { observeBookbeatAd, type BookbeatSidebarPlacement } from "@/lib/bookbeat
 
 export type { BookbeatSidebarPlacement } from "@/lib/bookbeat-analytics";
 
+export const bookbeatTrackingUrl = "https://ion.bookbeat.com/t/t?a=1676153482&as=2113271977&t=2&tk=1";
+
 type BookbeatSidebarAdProps = {
   placement: BookbeatSidebarPlacement;
   className?: string;
@@ -33,7 +35,7 @@ export function BookbeatSidebarAd({ placement, className = "" }: BookbeatSidebar
       <p className="mb-2 text-center text-xs leading-4 text-slate-500">Annonse · BookBeat</p>
       <a
         ref={linkRef}
-        href="https://ion.bookbeat.com/t/t?a=1676153482&as=2113271977&t=2&tk=1"
+        href={bookbeatTrackingUrl}
         target="_blank"
         rel="sponsored noopener noreferrer"
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800"
