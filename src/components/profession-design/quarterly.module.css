@@ -1,0 +1,66 @@
+.section { padding-block: 76px 82px; }
+.mint { background: #f0f8f5; }
+.powerHeading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 16px; }
+.powerHeading > p { flex: 1 1 520px; margin-top: 0 !important; }
+.layout { display: grid; grid-template-columns: minmax(0, .32fr) minmax(0, .68fr); gap: 42px; margin-top: 42px; }
+.insight { padding-right: 36px; border-right: 1px solid #dce5df; }
+.value { font-size: clamp(48px, 5.4vw, 76px); line-height: 1.2; letter-spacing: -.06em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.valueLabel { font-size: 22px; line-height: 1.4; letter-spacing: -.035em; margin-top: 12px !important; }
+.description { margin-top: 20px !important; font-size: 15px; color: var(--secondary); line-height: 1.7; }
+.periodLabel { margin-top: 12px !important; font-size: 13px; color: #566860; }
+.powerSummaries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #dce5df; }
+.powerSummaries > div { min-width: 0; }
+.powerSummaries dt { font-size: 14px; color: var(--secondary); }
+.powerSummaries dd { margin: 6px 0 0; }
+.powerSummaryValue { display: block; font-size: clamp(27px, 2.6vw, 34px); line-height: 1.3; font-weight: 800; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.powerUnavailable { display: block; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.powerSummaryPeriod { display: block; margin-top: 8px; font-size: 11px; line-height: 1.6; color: #566860; }
+.plotArea, .explorer { min-width: 0; }
+.controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.controlsLabel { font-size: 14px; color: var(--secondary); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 30px; border-bottom: 1px solid var(--rule); margin-top: 30px; }
+.tabs button { min-height: 48px; padding: 8px 0 14px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--secondary); font: inherit; font-weight: 600; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--dark-green); border-bottom-color: var(--green); }
+.tabs button:hover { color: var(--dark-green); }
+.laborHeader { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+.laborNumber { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.2; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.laborValue::part(right) { font-size: 18px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; white-space: pre; }
+.figure { min-width: 0; }
+.chart { position: relative; height: 350px; min-width: 0; }
+.chart svg { display: block; width: 100%; height: 100%; touch-action: pan-y; overflow: visible; }
+.axis { font-family: inherit; font-size: 13px; fill: #51596b; font-variant-numeric: tabular-nums; }
+.zero { stroke: #697b71; stroke-width: 1.3; }
+.tooltip { position: absolute; top: 12px; width: 212px; max-width: calc(100% - 8px); padding: 12px 14px; background: #fff; border: 1px solid #dce5df; border-radius: 8px; box-shadow: 0 4px 12px #080f2d0d; pointer-events: none; font-size: 13px; z-index: 1; }
+.tooltip > span { color: var(--secondary); font-size: 12px; }
+.tooltip strong { display: block; font-size: 19px; margin-top: 5px; }
+.tooltip dl { margin: 9px 0 0; }
+.tooltip dl div { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.tooltip dt { font-size: 12px; }
+.tooltip dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.source { margin-top: 22px !important; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.noData { padding: 100px 20px; text-align: center; font-size: 16px; color: var(--muted); }
+.table table { table-layout: fixed; overflow-wrap: anywhere; }
+.table td { font-size: 12px; }
+
+@media (max-width: 1023px) {
+  .section { padding-block: 58px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 30px; }
+  .insight { border-right: 0; padding-right: 0; max-width: 660px; }
+}
+@media (max-width: 599px) {
+  .section { padding-block: 43px 50px; }
+  .layout { margin-top: 28px; gap: 24px; }
+  .value { font-size: 62px; }
+  .description { font-size: 14px; margin-top: 16px !important; }
+  .controls { gap: 16px; margin-bottom: 12px; }
+  .controlsLabel { font-size: 12px; }
+  .tabs { gap: 0 20px; }
+  .tabs button { font-size: 13px; min-height: 44px; }
+  .laborHeader { margin-bottom: 20px; }
+  .laborNumber { font-size: 42px; }
+  .laborValue::part(right) { font-size: 16px; }
+  .axis { font-size: 11px; }
+  .table td { font-size: 10px; }
+  .table th { font-size: 10px; }
+  .source { font-size: 11px; }
+}

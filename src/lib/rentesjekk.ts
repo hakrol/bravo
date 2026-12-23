@@ -16,6 +16,7 @@ export function getRentesjekkCampaign(now: number) {
 }
 
 export type RentesjekkPlacement =
+  | `profession-design-gap-${number}`
   | "blog-before-content" | "blog-mid-content" | "blog-after-content"
   | "blog-sidebar" | "blog-left-sidebar"
   | "occupation-mobile-before-content" | "occupation-after-salary-overview" | "occupation-between-real-salary-and-overtime"

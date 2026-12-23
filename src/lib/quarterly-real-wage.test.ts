@@ -144,7 +144,7 @@ function sources(occupationCodes = ["0-9", "3313"]) {
   const periods = Array.from({ length: 43 }, (_, index) => `${2016 + Math.floor(index / 4)}K${index % 4 + 1}`);
   // Annen dimensjonsrekkefølge enn de faktiske filene avdekker hardkodede celleindekser.
   const codes: Record<string, string[]> = {
-    Tid: periods, ContentsCode: ["GjMdTotal", "GjAvtaltMdlonn", "MedianAvtMndLonn"], Alder: ["999D", "0-39", "40-54", "55+"],
+    Tid: periods, ContentsCode: ["GjMdTotal", "GjAvtaltMdlonn", "MedianAvtMndLonn", "MedianMndLonn"], Alder: ["999D", "0-39", "40-54", "55+"],
     Kjonn: ["0", "1", "2"], Yrke: occupationCodes,
   };
   const id = Object.keys(codes);
@@ -224,6 +224,15 @@ test("manglende median erstattes ikke med gjennomsnitt", () => {
   const median = buildQuarterlyRealWageDataset(salary, inflation, "0-9", "MedianAvtMndLonn");
   assert.ok(median.series[0].points.every((point) => point.salary === null && point.realGrowth === null));
   assert.equal(calculateQuarterlyRealWageSummary(median.series[0].points)!.fourQuarters.value, null);
+  assert.equal(buildQuarterlyRealWageDataset(salary, inflation).series[0].points[0].salary, 40000);
+});
+
+test("median månedslønn velges direkte uten å bruke avtalt median eller gjennomsnitt", () => {
+  const { salary, inflation } = sources();
+  const median = buildQuarterlyRealWageDataset(salary, inflation, "0-9", "MedianMndLonn");
+  assert.equal(median.salaryMeasure, "MedianMndLonn");
+  assert.equal(median.series[0].points[0].salary, 25000);
+  assert.equal(buildQuarterlyRealWageDataset(salary, inflation, "0-9", "MedianAvtMndLonn").series[0].points[0].salary, 30000);
   assert.equal(buildQuarterlyRealWageDataset(salary, inflation).series[0].points[0].salary, 40000);
 });
 

@@ -103,6 +103,7 @@ export function MainHeader({ regionRef }: MainHeaderProps) {
 
   return (
     <header
+      data-header-visible={isVisible ? "true" : "false"}
       className={[
         "site-header sticky top-0 z-50 bg-[#f4f7f1] px-5 transition-transform duration-200 ease-out motion-reduce:transition-none sm:px-6 lg:translate-y-0 lg:px-8 print:hidden",
         isVisible ? "translate-y-0" : "-translate-y-full",

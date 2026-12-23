@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { RentesjekkAd } from "@/components/rentesjekk-ad";
-import { BookbeatSidebarAd } from "@/components/bookbeat-sidebar-ad";
 
 export const metadata: Metadata = {
   title: "Rentesjekk – annonsevisning",
@@ -34,7 +33,7 @@ export default function RentesjekkPreviewPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-[#203c39]">Sidefelt</h2>
             <div className="w-[160px] [&>aside]:block">
-              <BookbeatSidebarAd placement="blog-sidebar" />
+              <RentesjekkAd placement="blog-sidebar" />
             </div>
           </section>
         </div>

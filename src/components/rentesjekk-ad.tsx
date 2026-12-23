@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
   getRentesjekkTrackingUrl,
@@ -35,10 +36,10 @@ export function RentesjekkAd({ placement = "blog-after-content", className = "" 
 
   if (!visible) return null;
 
-  function banner(format: RentesjekkAdFormat) {
+  function banner(format: Exclude<RentesjekkAdFormat, "top-bar">) {
     const variant = format === "160x600" ? styles.vertical : format === "980x120" ? styles.horizontal : styles.compact;
     return (
-      <div className={[styles.banner, variant].join(" ")}>
+      <div className={`${styles.banner} ${variant}`}>
         <a
           href={getRentesjekkTrackingUrl(pathname, placement, format)}
           rel="sponsored noopener noreferrer"
@@ -46,16 +47,7 @@ export function RentesjekkAd({ placement = "blog-after-content", className = "" 
           data-ad-format={format}
           className={styles.mainLink}
         >
-          <span className={styles.label}>Annonse · Rentesjekk</span>
-          <span className={styles.copy}>
-            <span className={styles.headline}>
-              Ta en sjekk om du kan få bedre rente hos opptil 15 banker – gratis og uforpliktende!
-            </span>
-          </span>
-          <span className={styles.cta}>
-            Sjekk renten
-            <span aria-hidden="true">→</span>
-          </span>
+          <LimeBanner horizontal={format === "980x120"} />
           <span className="sr-only"> (åpnes i en ny fane)</span>
         </a>
         <div className={styles.details}>
@@ -91,4 +83,23 @@ export function RentesjekkAd({ placement = "blog-after-content", className = "" 
       )}
     </aside>
   );
+}
+
+function LimeBanner({ horizontal }: { horizontal: boolean }) {
+  const src = "/annonser/rentesjekk/rentesjekk-lime.png";
+  if (horizontal) return <Image src={src} width={2172} height={724} sizes="(min-width: 1060px) 980px, 100vw"
+    alt="Annonse · Rentesjekk. Kan du få lavere rente? Sjekk hos opptil 15 banker. Sjekk renten." />;
+
+  return <>
+    <span className={styles.limeHeader}>
+      <Image src="/annonser/rentesjekk/rentesjekk-logo-hvit.png" alt="Rentesjekk" width={126} height={32} />
+      Annonse
+    </span>
+    <span className={styles.limeMessage}>
+      <strong>Kan du få<br /><em>lavere rente?</em></strong>
+      <Image src={src} width={2172} height={724} sizes="420px" alt="" />
+    </span>
+    <span>Sjekk hos opptil 15 banker.</span>
+    <span className={styles.cta}>Sjekk renten <span aria-hidden="true">→</span></span>
+  </>;
 }

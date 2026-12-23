@@ -1,0 +1,36 @@
+.section { padding-block: 76px 84px; background: #f0f8f5; }
+.browseLinks { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
+.browseLinks a { color: var(--dark-green); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.browseLinks span { display: inline-block; margin-left: 5px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 32px; list-style: none; margin: 34px 0 0; padding: 0; }
+.grid > li { min-width: 0; }
+.grid > li > article { height: 100%; border: 0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: none; }
+.cardLink { display: block; height: 100%; border-radius: inherit; background: #fff; color: inherit; text-decoration: none !important; transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
+.section .cardLink:focus-visible { outline: 2px solid var(--dark-green); outline-offset: -3px; border-radius: 16px; }
+.cardLink:active { transform: scale(.985); }
+.image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e1ece5; }
+.image img { object-fit: cover; transition: transform 650ms cubic-bezier(.22, 1, .36, 1); }
+.cardText { padding: 20px; }
+.cardText h3 { margin: 0; color: var(--ink); font-size: 23px; line-height: 1.35; font-weight: 700; letter-spacing: -.03em; text-wrap: pretty; }
+.description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin-top: 13px !important; color: var(--secondary); font-size: 16px; line-height: 1.7; }
+.emptyStates { display: grid; gap: 8px; margin-top: 34px; padding-top: 19px; border-top: 1px solid #d3e3db; color: #566860; font-size: 14px; line-height: 1.7; }
+@media (hover: hover) and (pointer: fine) {
+  .cardLink:hover .image img { transform: scale(1.035); }
+}
+@media (max-width: 1023px) {
+  .section { padding-block: 58px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 28px; }
+  .cardText h3 { font-size: 22px; }
+}
+@media (max-width: 599px) {
+  .section { padding-block: 43px 48px; }
+  .browseLinks { gap: 12px 24px; margin-top: 22px; }
+  .browseLinks a { font-size: 13px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 28px; }
+  .cardText h3 { font-size: 22px; }
+  .description { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image img, .cardLink { transition: none; }
+  .cardLink:hover .image img, .cardLink:active { transform: none; }
+}
