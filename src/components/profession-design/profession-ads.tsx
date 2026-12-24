@@ -7,8 +7,8 @@ export function SectionsWithAds({ children }: { children: ReactNode }) {
   return Children.toArray(children).map((section, index) => {
     const placement = `profession-design-gap-${index}` as const;
     return <Fragment key={placement}>
-      {index > 0 && <div className={styles.slot}>
-        {index % 2 ? <BookbeatBanner placement={placement} /> : <RentesjekkAd placement={placement} />}
+      {index > 0 && index % 2 === 0 && <div className={styles.slot}>
+        {index % 4 === 2 ? <BookbeatBanner placement={placement} /> : <RentesjekkAd placement={placement} />}
       </div>}
       {section}
     </Fragment>;

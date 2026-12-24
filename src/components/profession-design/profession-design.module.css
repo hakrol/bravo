@@ -31,7 +31,7 @@
   .heroGrid[data-single-salary] .heroCopy { display: block; }
   .heroGrid[data-single-salary] .salaryBlock { margin-top: 30px; }
 }
-.page :where(h1[id], h2[id]) { scroll-margin-top: calc(var(--site-header-height) + var(--section-nav-height) + 16px); }
+.page :where(h1[id], h2[id]) { scroll-margin-top: calc(var(--site-ad-bar-height, 0px) + var(--site-header-height) + var(--section-nav-height) + 16px); }
 .heroSection {
   overflow-x: clip;
   border-bottom: 1px solid #e0e8e3;

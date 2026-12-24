@@ -1,5 +1,5 @@
 ﻿.bar {
-  background: #194b3e;
+  background: #002a2c;
   color: #fff;
 }
 
@@ -14,12 +14,25 @@
 }
 
 .advertiser {
+  position: relative;
   padding-right: 20px;
-  border-right: 1px solid #ffffff60;
+  border-right: 1px solid transparent;
   color: #f0f5f2;
   font-size: 12px;
   line-height: 2;
   white-space: nowrap;
+}
+
+.mark {
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  width: 30px;
+  transform: translateY(-50%);
+}
+
+.headline span {
+  color: #d5ff00;
 }
 
 .offer {
@@ -60,8 +73,8 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 8px;
-  background: #fafcf9;
-  color: #194b3e;
+  background: #d5ff00;
+  color: #002a2c;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
@@ -74,11 +87,11 @@
 }
 
 .offer:hover .cta {
-  background: #e4eee7;
+  background: #e3ff55;
 }
 
 .close {
-  display: grid;
+  display: none;
   width: 32px;
   height: 32px;
   place-items: center;
@@ -116,13 +129,19 @@
   .advertiser {
     grid-column: 1;
     grid-row: 1;
-    padding: 0;
+    padding: 0 0 0 40px;
     border: 0;
     font-size: 11px;
     line-height: 1.5;
   }
 
+  .mark {
+    left: 0;
+    right: auto;
+  }
+
   .close {
+    display: grid;
     grid-column: 2;
     grid-row: 1;
   }

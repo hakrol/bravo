@@ -49,7 +49,8 @@ test("produksjon viser alle yrker med riktig år, minstelønn, meny og kanonisk 
     const menu = html.match(/<nav[^>]+data-profession-nav[^>]*>([\s\S]*?)<\/nav>/)![1];
     const links = [...menu.matchAll(/href="#([^"]+)"/g)];
     for (const [, id] of links) assert.equal(html.split(`id="${id}"`).length, 2, `${slug}#${id}`);
-    assert.equal(html.match(/data-ad-placement="profession-design-gap-/g)?.length ?? 0, links.length - 1, slug);
+    const gaps = [...html.matchAll(/data-ad-placement="profession-design-gap-(\d+)"/g)].map((match) => Number(match[1]));
+    assert.deepEqual(gaps, links.map((_, index) => index).filter((index) => index > 0 && index % 2 === 0), slug);
   }
 
   const sitemap = await load("/sitemap.xml");

@@ -1,6 +1,6 @@
 .sectionNav {
   position: sticky;
-  top: var(--site-header-height, 68px);
+  top: calc(var(--site-ad-bar-height, 0px) + var(--site-header-height, 68px));
   z-index: 40;
   border-block: 1px solid #e0e8e3;
   background: rgb(255 255 255 / 97%);
