@@ -17,9 +17,6 @@ function isImmersiveSpecialPath(pathname: string | null) {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
-  const isProfessionDesign =
-    pathname === "/flygere-lonn-test-design1" ||
-    /^\/(?:yrke|yrke-test-design1)\/[^/]+\/?$/.test(pathname ?? "");
   const headerRegionRef = useRef<HTMLElement>(null);
   const adBarRegionRef = useRef<HTMLDivElement>(null);
   const mainRegionRef = useRef<HTMLElement>(null);
@@ -68,11 +65,9 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <>
       <CalculatorAnalytics />
-      {!isProfessionDesign ? (
-        <div ref={adBarRegionRef} className="sticky top-0 z-[60] print:hidden">
-          <RentesjekkBar />
-        </div>
-      ) : null}
+      <div ref={adBarRegionRef} className="sticky top-0 z-[60] print:hidden">
+        <RentesjekkBar />
+      </div>
       <MainHeader regionRef={headerRegionRef} />
       {isImmersiveSpecialPath(pathname) ? children : (
         <>

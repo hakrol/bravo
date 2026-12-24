@@ -8,9 +8,11 @@ import styles from "./rentesjekk-bar.module.css";
 
 const DISMISSED_KEY = "lonnsinnsikt:rentesjekk-top-bar-dismissed";
 const DISMISSED_EVENT = "rentesjekk-top-bar-dismissed";
+const MOBILE = "(max-width: 1023px)";
 let dismissedInMemory = false;
 
 function getDismissed() {
+  if (!window.matchMedia(MOBILE).matches) return false;
   if (dismissedInMemory) return true;
 
   try {
@@ -21,8 +23,13 @@ function getDismissed() {
 }
 
 function subscribeToDismissal(onChange: () => void) {
+  const mobile = window.matchMedia(MOBILE);
+  mobile.addEventListener("change", onChange);
   window.addEventListener(DISMISSED_EVENT, onChange);
-  return () => window.removeEventListener(DISMISSED_EVENT, onChange);
+  return () => {
+    mobile.removeEventListener("change", onChange);
+    window.removeEventListener(DISMISSED_EVENT, onChange);
+  };
 }
 
 // Vent på nettleserens øktvalg, så en lukket annonse ikke blinker ved oppdatering.
@@ -97,6 +104,15 @@ export function RentesjekkBar() {
     <aside ref={barRef} className={styles.bar} aria-label="Annonse for Rentesjekk" data-ad-placement="site-top-bar">
       <div className={styles.inner}>
         <span className={styles.advertiser}>
+          <svg className={styles.mark} aria-hidden="true" viewBox="0 0 44 34" fill="none">
+            <g stroke="#00e2d4" strokeWidth="3.3">
+              <circle cx="7" cy="20" r="4.3" />
+              <circle cx="21" cy="28" r="4.3" />
+              <path d="M8 33 20 15" />
+            </g>
+            <path fill="#00e2d4" d="m4 8 19-5-1 6-18 5zm19 8 9 2 5 10-8-2z" />
+            <path fill="#d5ff00" d="m0 0 23 3-1 6L0 3zm4 8 29 7 5 9 5-3-3 13-13-6 5-2-3-6-25-6z" />
+          </svg>
           Annonse · Rentesjekk
         </span>
         <a
@@ -108,7 +124,7 @@ export function RentesjekkBar() {
           data-ad-format="top-bar"
         >
           <span className={styles.copy}>
-            <span className={styles.headline}>Ta en sjekk om du kan få bedre rente hos opptil 15 banker – gratis og uforpliktende!</span>
+            <span className={styles.headline}>Kan du få <span>lavere rente?</span> Sjekk renten din hos opptil 15 banker – gratis og uforpliktende!</span>
             <span className={styles.cost}>
               Eksempel: 100 000 kr over 5 år · Eff. rente 14,13 % · Kostnad 37 412 kr · Totalt 137 412 kr.
               {" "}Formidles av Zen Finans AS.

@@ -97,6 +97,7 @@ export function ProfessionSectionNav({ items, analytics }: ProfessionSectionNavP
     nav.addEventListener("transitionend", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("site-ad-bar-resize", schedule);
     window.addEventListener("hashchange", handleHash);
     window.addEventListener("popstate", schedule);
     window.addEventListener("load", schedule);
@@ -109,6 +110,7 @@ export function ProfessionSectionNav({ items, analytics }: ProfessionSectionNavP
       nav.removeEventListener("transitionend", schedule);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("site-ad-bar-resize", schedule);
       window.removeEventListener("hashchange", handleHash);
       window.removeEventListener("popstate", schedule);
       window.removeEventListener("load", schedule);
